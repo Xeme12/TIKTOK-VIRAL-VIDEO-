@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ভাইরাল ভিডিও হাব</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0d0a;
+            --card-bg: #1a1610;
+            --card-border: #382e1c;
+            --gold-primary: #e5b84b;
+            --gold-light: #f7d674;
+            --gold-dark: #b38728;
+            --text-main: #ffffff;
+            --text-muted: #a39b8b;
+            --green-btn: #28a745;
+            --green-dark: #1e7e34;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 75px;
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #241c11 0%, #0a0806 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease;
+        }
+
+        .loader-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--gold-primary);
+            box-shadow: 0 0 25px rgba(229, 184, 75, 0.4);
+            margin-bottom: 16px;
+            object-fit: cover;
+        }
+
+        .loader-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.5px;
+        }
+
+        .loader-sub {
+            font-size: 11px;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            margin-top: 4px;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-wrap {
+            width: 220px;
+            height: 5px;
+            background: #2b2317;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+            animation: loadProgress 1.5s ease-out forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .loader-status {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Top Bar & Header */
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+        }
+
+        .back-btn {
+            background: #241e14;
+            border: 1px solid var(--card-border);
+            color: var(--gold-light);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .credit-pill {
+            background: #241e14;
+            border: 1px solid var(--gold-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .brand-banner {
+            margin: 0 16px 16px;
+            background: linear-gradient(180deg, #241c10 0%, #14100a 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .brand-banner h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .brand-banner p {
+            font-size: 11px;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        /* Active Video Player / Preview Card */
+        .player-section {
+            padding: 0 16px;
+            margin-bottom: 24px;
+        }
+
+        .active-video-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .video-preview-box {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            margin-bottom: 12px;
+        }
+
+        .video-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .video-stats-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .stat-badge {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .fav-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--card-border);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .fav-toggle.active {
+            color: #ff4757;
+            border-color: #ff4757;
+        }
+
+        .duration-line {
+            font-size: 13px;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Action Buttons Row (Unlock / Download + Use Credit) */
+        .action-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+            margin-bottom: 10px;
+        }
+
+        .main-action-btn {
+            flex: 1;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.15s ease;
+        }
+
+        .main-action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-locked {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+            color: #141008;
+            box-shadow: 0 4px 15px rgba(229, 184, 75, 0.3);
+        }
+
+        .btn-unlocked {
+            background: linear-gradient(135deg, #2ecc71, #218c53);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .credit-action-btn {
+            background: #241e14;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            min-width: 78px;
+        }
+
+        .credit-action-btn span.icon {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .timer-notice {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        /* Unlock Guide Box */
+        .unlock-guide-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 8px;
+        }
+
+        .guide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .guide-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            margin-bottom: 14px;
+            padding: 0 10px;
+        }
+
+        .guide-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 35px;
+            right: 35px;
+            height: 2px;
+            background: #33291a;
+            z-index: 1;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 30%;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #2b2317;
+            border: 2px solid #4a3c26;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .step-item.active .step-circle {
+            background: var(--gold-primary);
+            border-color: var(--gold-light);
+            color: #000;
+        }
+
+        .step-item.done .step-circle {
+            background: var(--green-btn);
+            border-color: #5cd679;
+            color: #fff;
+        }
+
+        .step-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .step-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .guide-footer-note {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 8px 10px;
+            border-radius: 8px;
+        }
+
+        /* Video Lists / Categories */
+        .section-block {
+            padding: 0 16px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .video-card.selected {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 12px rgba(229, 184, 75, 0.2);
+        }
+
+        .card-thumb {
+            position: relative;
+            height: 115px;
+            background: #000;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: #e5b84b;
+            color: #000;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-tag.hot { background: #ff4757; color: #fff; }
+        .badge-tag.top { background: #ffa502; color: #000; }
+
+        .unlocked-indicator {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: rgba(40, 167, 69, 0.9);
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .card-meta-bar {
+            position: absolute;
+            bottom: 5px;
+            left: 6px;
+            right: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+        }
+
+        .card-title {
+            padding: 8px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #f1f1f1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Profile & Favorites Views */
+        .view-container {
+            display: none;
+        }
+        .view-container.active {
+            display: block;
+        }
+
+        .profile-card {
+            margin: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #241e14;
+            font-size: 28px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 0 16px;
+        }
+
+        .p-stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .p-stat-box h3 {
+            color: var(--gold-light);
+            font-size: 20px;
+        }
+
+        .p-stat-box p {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: #14100a;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            gap: 3px;
+            padding: 6px 16px;
+        }
+
+        .nav-item.active {
+            color: var(--gold-light);
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Custom Modal / Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #241e14;
+            border: 1px solid var(--gold-primary);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            z-index: 10000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80" alt="Logo" class="loader-avatar">
+        <div class="loader-title">Viral Video Bangladesh</div>
+        <div class="loader-sub">✦ CONNECTING TO VIRAL WORLD ✦</div>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill"></div>
+        </div>
+        <div class="loader-status">অ্যাকাউন্ট চেক...</div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Top Controls -->
+    <div class="top-controls">
+        <button class="back-btn" onclick="switchTab('home')">⬅ ফিরে যান</button>
+        <div class="credit-pill">
+            <span>🪙</span>
+            <span id="userCredits">1</span>
+        </div>
+    </div>
+
+    <!-- Brand Banner -->
+    <div class="brand-banner">
+        <h1>VIRAL VIDEO<br>BANGLADESH</h1>
+        <p>PREMIUM VIRAL CONTENT</p>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view-container active">
+        <!-- Active Video Detail & Unlock Section -->
+        <div class="player-section">
+            <div class="active-video-title" id="activeTitle">উফস অস্থির ভিডিও 💦💦</div>
+            
+            <div class="video-preview-box">
+                <img id="activeThumb" src="" alt="Preview">
+                <button class="fav-toggle" id="favBtn" onclick="toggleFavorite()">♥</button>
+                <div class="video-stats-overlay">
+                    <div class="stat-badge">👁 <span id="activeViews">303</span></div>
+                    <div class="stat-badge">🕒 <span id="activeDuration">02:15</span></div>
+                </div>
+            </div>
+
+            <div class="duration-line">
+                <span>▶️ দৈর্ঘ্য:</span> <span id="activeDurationText">২ মিনিট ১৫ সেকেন্ড (2:15)</span>
+            </div>
+
+            <!-- Main Action Button & Use Credit -->
+            <div class="action-row">
+                <button id="mainActionBtn" class="main-action-btn btn-locked" onclick="handleMainAction()">
+                    🔒 UNLOCK (0/2)
+                </button>
+                <button class="credit-action-btn" onclick="unlockWithCredit()">
+                    <span class="icon">🪙</span>
+                    <span>Use Credit</span>
+                </button>
+            </div>
+
+            <div class="timer-notice" id="timerNotice" style="display: none;">
+                ⏳ ডাউনলোডের সময় বাকি: <span id="countdownText">1384:04</span>
+            </div>
+
+            <!-- Unlock Guide Card -->
+            <div class="unlock-guide-box" id="unlockGuideBox">
+                <div class="guide-header">
+                    <span>☰ আনলক গাইড</span>
+                    <span id="guideProgressText">0/2</span>
+                </div>
+
+                <div class="guide-steps">
+                    <div class="step-item active" id="step1Node">
+                        <div class="step-circle" id="step1Circle">1</div>
+                        <div class="step-label">ধাপ ১</div>
+                        <div class="step-sub">২টি অ্যাড</div>
+                    </div>
+                    <div class="step-item" id="step2Node">
+                        <div class="step-circle" id="step2Circle">2</div>
+                        <div class="step-label">ধাপ ২</div>
+                        <div class="step-sub">২টি অ্যাড</div>
+                    </div>
+                    <div class="step-item" id="step3Node">
+                        <div class="step-circle" id="step3Circle">⬇</div>
+                        <div class="step-label">ডাউনলোড</div>
+                        <div class="step-sub">ফাইল পান</div>
+                    </div>
+                </div>
+
+                <div class="guide-footer-note" id="guideFooterNote">
+                    💡 প্রতি ধাপে ২টি বিজ্ঞাপন শেষ পর্যন্ত দেখুন। স্কিপ করলে আনলক হবে না। ⭐ ক্রেডিট দিয়েও আনলক করা যায়।
+                </div>
+            </div>
+        </div>
+
+        <!-- Category: New Videos -->
+        <div class="section-block">
+            <div class="section-title">⚡ নতুন ভিডিও</div>
+            <div class="video-grid" id="grid-new"></div>
+        </div>
+
+        <!-- Category: Trending -->
+        <div class="section-block">
+            <div class="section-title">🔥 ট্রেন্ডিং</div>
+            <div class="video-grid" id="grid-trending"></div>
+        </div>
+
+        <!-- Category: More Videos -->
+        <div class="section-block">
+            <div class="section-title">🎬 আরও ভিডিও</div>
+            <div class="video-grid" id="grid-more"></div>
+        </div>
+    </div>
+
+    <!-- FAVORITES VIEW -->
+    <div id="view-fav" class="view-container">
+        <div class="section-block">
+            <div class="section-title">❤️ পছন্দের ভিডিও তালিকা</div>
+            <div class="video-grid" id="grid-fav"></div>
+            <p id="emptyFavMsg" style="text-align:center; color:var(--text-muted); margin-top:30px; font-size:14px;">কোনো ভিডিও পছন্দ করা হয়নি।</p>
+        </div>
+    </div>
+
+    <!-- PROFILE VIEW -->
+    <div id="view-profile" class="view-container">
+        <div class="profile-card">
+            <div class="profile-avatar">👤</div>
+            <h2 id="tgUserName" style="font-size:18px; color:var(--gold-light);">Telegram User</h2>
+            <p id="tgUserId" style="font-size:12px; color:var(--text-muted); margin-top:4px;">@username • ID: 00000000</p>
+        </div>
+        <div class="profile-stats">
+            <div class="p-stat-box">
+                <h3 id="statUnlockedCount">0</h3>
+                <p>মোট আনলক ভিডিও</p>
+            </div>
+            <div class="p-stat-box">
+                <h3 id="statFavCount">0</h3>
+                <p>সংরক্ষিত ভিডিও</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+            <span class="nav-icon">🏠</span>
+            <span>হোম</span>
+        </div>
+        <div class="nav-item" id="nav-fav" onclick="switchTab('fav')">
+            <span class="nav-icon">❤️</span>
+            <span>পছন্দ</span>
+        </div>
+        <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
+            <span class="nav-icon">👤</span>
+            <span>প্রোফাইল</span>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // বটের ইউজারনেম এখানে দিন (যেমন: 'YourFileSharingBot')
+        const BOT_USERNAME = "viral_video_in_tiktok_mini_app_bot";
+
+        // ভিডিও ডেটা লিস্ট
+        const videosData = [
+            {
+                id: "vid_101",
+                title: "উফস অস্থির ভিডিও 💦💦",
+                category: "new",
+                badge: "NEW",
+                views: "303",
+                duration: "02:15",
+                durationText: "২ মিনিট ১৫ সেকেন্ড (2:15)",
+                thumb: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80",
+                fileCode: "file_101"
+            },
+            {
+                id: "vid_102",
+                title: "সুন্দরী ভাবির সুন্দর মুহূর্ত",
+                category: "new",
+                badge: "NEW",
+                views: "36",
+                duration: "02:15",
+                durationText: "২ মিনিট ১৫ সেকেন্ড (2:15)",
+                thumb: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&q=80",
+                fileCode: "file_102"
+            },
+            {
+                id: "vid_103",
+                title: "ললিপপ খোর বান্ধবী 🍭",
+                category: "trending",
+                badge: "HOT",
+                views: "24",
+                duration: "03:06",
+                durationText: "৩ মিনিট ৬ সেকেন্ড (3:06)",
+                thumb: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80",
+                fileCode: "file_103"
+            },
+            {
+                id: "vid_104",
+                title: "ফুল ভিডিও লিংক 👇🔥",
+                category: "trending",
+                badge: "TOP",
+                views: "701",
+                duration: "04:50",
+                durationText: "৪ মিনিট ৫০ সেকেন্ড (4:50)",
+                thumb: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80",
+                fileCode: "file_104"
+            },
+            {
+                id: "vid_105",
+                title: "জামাইয়ের উপর বসে খেলা চলছে",
+                category: "more",
+                badge: "NEW",
+                views: "144",
+                duration: "06:25",
+                durationText: "৬ মিনিট ২৫ সেকেন্ড (6:25)",
+                thumb: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80",
+                fileCode: "file_105"
+            },
+            {
+                id: "vid_106",
+                title: "ভাইরাল ক্লিপ কালেকশন 🔥",
+                category: "more",
+                badge: "HOT",
+                views: "219",
+                duration: "07:12",
+                durationText: "৭ মিনিট ১২ সেকেন্ড (7:12)",
+                thumb: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=500&q=80",
+                fileCode: "file_106"
+            }
+        ];
+
+        // স্টেট ম্যানেজমেন্ট (প্রতিটি ভিডিওর আলাদা আনলক প্রোগ্রেস সংরক্ষণ)
+        let currentVideoId = videosData[0].id;
+        let userCredits = parseInt(localStorage.getItem('vvh_credits') || '1');
+        // videoProgress ফরম্যাট: { "vid_101": { adsWatched: 0, unlocked: false } }
+        let videoProgress = JSON.parse(localStorage.getItem('vvh_progress') || '{}');
+        let favorites = JSON.parse(localStorage.getItem('vvh_favs') || '[]');
+
+        // লোডার হাইড করা
+        window.addEventListener('load', () => {
+            initTelegramUser();
+            renderAllGrids();
+            selectVideo(currentVideoId, false);
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 400);
+            }, 1400);
+        });
+
+        function initTelegramUser() {
+            const user = tg.initDataUnsafe?.user;
+            if (user) {
+                const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
+                document.getElementById('tgUserName').innerText = fullName || 'Telegram User';
+                document.getElementById('tgUserId').innerText = `@${user.username || 'user'} • ID: ${user.id}`;
+            }
+            document.getElementById('userCredits').innerText = userCredits;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 2800);
+        }
+
+        function getProgress(vidId) {
+            if (!videoProgress[vidId]) {
+                videoProgress[vidId] = { adsWatched: 0, unlocked: false };
+            }
+            return videoProgress[vidId];
+        }
+
+        function saveState() {
+            localStorage.setItem('vvh_progress', JSON.stringify(videoProgress));
+            localStorage.setItem('vvh_credits', userCredits.toString());
+            localStorage.setItem('vvh_favs', JSON.stringify(favorites));
+            document.getElementById('userCredits').innerText = userCredits;
+            updateProfileStats();
+        }
+
+        // ভিডিও সিলেক্ট করলে UI এবং আনলক স্টেট রিসেট/আপডেট করা
+        function selectVideo(vidId, shouldScroll = true) {
+            currentVideoId = vidId;
+            const video = videosData.find(v => v.id === vidId);
+            if (!video) return;
+
+            document.getElementById('activeTitle').innerText = video.title;
+            document.getElementById('activeThumb').src = video.thumb;
+            document.getElementById('activeViews').innerText = video.views;
+            document.getElementById('activeDuration').innerText = video.duration;
+            document.getElementById('activeDurationText').innerText = video.durationText;
+
+            // ফেভারিট বাটন আপডেট
+            const favBtn = document.getElementById('favBtn');
+            if (favorites.includes(vidId)) {
+                favBtn.classList.add('active');
+            } else {
+                favBtn.classList.remove('active');
+            }
+
+            updateUnlockUI();
+            renderAllGrids();
+
+            if (shouldScroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // প্রতিটি ভিডিওর বর্তমান আনলক অবস্থা অনুযায়ী বাটন ও গাইড আপডেট
+        function updateUnlockUI() {
+            const state = getProgress(currentVideoId);
+            const mainBtn = document.getElementById('mainActionBtn');
+            const timerNotice = document.getElementById('timerNotice');
+            const guideProgressText = document.getElementById('guideProgressText');
+            const guideFooterNote = document.getElementById('guideFooterNote');
+
+            const s1Node = document.getElementById('step1Node');
+            const s2Node = document.getElementById('step2Node');
+            const s3Node = document.getElementById('step3Node');
+            const s1Circle = document.getElementById('step1Circle');
+            const s2Circle = document.getElementById('step2Circle');
+            const s3Circle = document.getElementById('step3Circle');
+
+            // রিসেট ক্লাস
+            s1Node.className = 'step-item';
+            s2Node.className = 'step-item';
+            s3Node.className = 'step-item';
+            s1Circle.innerText = '1';
+            s2Circle.innerText = '2';
+            s3Circle.innerText = '⬇';
+
+            if (state.unlocked) {
+                // ভিডিও আনলক হয়ে গেলে সবুজ DOWNLOAD বাটন দেখাবে
+                mainBtn.className = 'main-action-btn btn-unlocked';
+                mainBtn.innerHTML = '✔ DOWNLOAD';
+                timerNotice.style.display = 'block';
+                guideProgressText.innerText = 'সম্পন্ন';
+
+                s1Node.classList.add('done');
+                s2Node.classList.add('done');
+                s3Node.classList.add('done');
+                s1Circle.innerText = '✓';
+                s2Circle.innerText = '✓';
+                s3Circle.innerText = '✓';
+
+                guideFooterNote.innerHTML = '🎉 সব ধাপ সম্পন্ন! উপরের সবুজ <b>Download</b> বাটনে চাপুন ভিডিও পেতে।';
+            } else {
+                // আনলক না থাকলে UNLOCK (0/2) বা (1/2) দেখাবে
+                mainBtn.className = 'main-action-btn btn-locked';
+                mainBtn.innerHTML = `🔒 UNLOCK (${state.adsWatched}/2)`;
+                timerNotice.style.display = 'none';
+                guideProgressText.innerText = `${state.adsWatched}/2`;
+
+                if (state.adsWatched === 0) {
+                    s1Node.classList.add('active');
+                } else if (state.adsWatched === 1) {
+                    s1Node.classList.add('done');
+                    s1Circle.innerText = '✓';
+                    s2Node.classList.add('active');
+                }
+
+                guideFooterNote.innerHTML = '💡 প্রতি ধাপে ২টি বিজ্ঞাপন শেষ পর্যন্ত দেখুন। স্কিপ করলে আনলক হবে না। ⭐ ক্রেডিট দিয়েও আনলক করা যায়।';
+            }
+        }
+
+        // UNLOCK বা DOWNLOAD বাটনে ক্লিক করলে যা হবে
+        function handleMainAction() {
+            const state = getProgress(currentVideoId);
+            const video = videosData.find(v => v.id === currentVideoId);
+
+            if (state.unlocked) {
+                // ডাউনলোড লজিক: টেলিগ্রাম বটে ফাইল রিকোয়েস্ট পাঠানো
+                showToast('📥 বটে ভিডিও পাঠানো হচ্ছে...');
+                const botLink = `https://t.me/${BOT_USERNAME}?start=${video.fileCode}`;
+                if (tg.openTelegramLink) {
+                    tg.openTelegramLink(botLink);
+                } else {
+                    window.open(botLink, '_blank');
+                }
+                return;
+            }
+
+            // অ্যাড দেখার সিমুলেশন (এখানে আপনার Ad Network SDK কোড বসাবেন)
+            const mainBtn = document.getElementById('mainActionBtn');
+            mainBtn.innerHTML = '⏳ বিজ্ঞাপন লোড হচ্ছে...';
+            mainBtn.disabled = true;
+
+            setTimeout(() => {
+                mainBtn.disabled = false;
+                state.adsWatched += 1;
+
+                if (state.adsWatched >= 2) {
+                    state.unlocked = true;
+                    showToast('🎉 ভিডিও আনলক সম্পন্ন হয়েছে!');
+                } else {
+                    showToast(`✅ ধাপ ১ সম্পন্ন! আরও ১টি অ্যাড দেখুন (${state.adsWatched}/2)`);
+                }
+
+                saveState();
+                updateUnlockUI();
+                renderAllGrids();
+            }, 1500);
+        }
+
+        // ক্রেডিট দিয়ে সরাসরি আনলক
+        function unlockWithCredit() {
+            const state = getProgress(currentVideoId);
+            if (state.unlocked) {
+                showToast('এই ভিডিওটি ইতিমধ্যে আনলক করা আছে!');
+                return;
+            }
+            if (userCredits > 0) {
+                userCredits -= 1;
+                state.adsWatched = 2;
+                state.unlocked = true;
+                saveState();
+                updateUnlockUI();
+                renderAllGrids();
+                showToast('🪙 ১ ক্রেডিট ব্যবহার করে ভিডিও আনলক করা হয়েছে!');
+            } else {
+                showToast('❌ আপনার পর্যাপ্ত ক্রেডিট নেই!');
+            }
+        }
+
+        function toggleFavorite() {
+            const idx = favorites.indexOf(currentVideoId);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('পছন্দের তালিকা থেকে সরানো হয়েছে');
+            } else {
+                favorites.push(currentVideoId);
+                showToast('❤️ পছন্দের তালিকায় যুক্ত হয়েছে');
+            }
+            saveState();
+            selectVideo(currentVideoId, false);
+        }
+
+        function createVideoCardHTML(video) {
+            const state = getProgress(video.id);
+            const isSelected = video.id === currentVideoId ? 'selected' : '';
+            const badgeClass = video.badge === 'HOT' ? 'hot' : (video.badge === 'TOP' ? 'top' : '');
+
+            return `
+                <div class="video-card ${isSelected}" onclick="selectVideo('${video.id}')">
+                    <div class="card-thumb">
+                        <img src="${video.thumb}" alt="${video.title}">
+                        <span class="badge-tag ${badgeClass}">${video.badge}</span>
+                        ${state.unlocked ? '<span class="unlocked-indicator">✔ আনলকড</span>' : ''}
+                        <div class="card-meta-bar">
+                            <span>👁 ${video.views}</span>
+                            <span>🕒 ${video.duration}</span>
+                        </div>
+                    </div>
+                    <div class="card-title">${video.title}</div>
+                </div>
+            `;
+        }
+
+        function renderAllGrids() {
+            const newGrid = document.getElementById('grid-new');
+            const trendGrid = document.getElementById('grid-trending');
+            const moreGrid = document.getElementById('grid-more');
+            const favGrid = document.getElementById('grid-fav');
+
+            newGrid.innerHTML = videosData.filter(v => v.category === 'new').map(createVideoCardHTML).join('');
+            trendGrid.innerHTML = videosData.filter(v => v.category === 'trending').map(createVideoCardHTML).join('');
+            moreGrid.innerHTML = videosData.filter(v => v.category === 'more').map(createVideoCardHTML).join('');
+
+            const favVideos = videosData.filter(v => favorites.includes(v.id));
+            favGrid.innerHTML = favVideos.map(createVideoCardHTML).join('');
+            document.getElementById('emptyFavMsg').style.display = favVideos.length ? 'none' : 'block';
+
+            updateProfileStats();
+        }
+
+        function updateProfileStats() {
+            const unlockedTotal = Object.values(videoProgress).filter(p => p.unlocked).length;
+            document.getElementById('statUnlockedCount').innerText = unlockedTotal;
+            document.getElementById('statFavCount').innerText = favorites.length;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.view-container').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`view-${tabName}`).classList.add('active');
+            document.getElementById(`nav-${tabName}`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
