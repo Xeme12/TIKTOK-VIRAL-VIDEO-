@@ -4,6 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Viral Video Admin Dashboard</title>
+  <!-- Firebase Compat SDK (HTML/JS প্রজেক্টের জন্য) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    databaseURL: "https://viral-video-in-bangladesh-default-rtdb.firebaseio.com/"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // উদাহরণ: 'items' পাথে ডেটা লেখা (অ্যাডমিন প্যানেলের জন্য)
+  function saveItem(id, title, url) {
+    return db.ref("items/" + id).set({
+      title: title,
+      url: url,
+      updatedAt: Date.now()
+    });
+  }
+
+  // উদাহরণ: 'items' পাথ থেকে লাইভ ডেটা পড়া (ওয়েবসাইটের জন্য)
+  db.ref("items").on("value", (snapshot) => {
+    const data = snapshot.val();
+    console.log("Live Data:", data);
+  });
+</script>
+
   <style>
     :root {
       --bg-dark: #0a0a0d;
@@ -715,161 +743,4 @@
       const duration = document.getElementById("vid-duration").value.trim() || "02:00";
       const views = parseInt(document.getElementById("vid-views").value) || 0;
       const thumbType = document.getElementById("thumb-type").value;
-      const thumbUrl = document.getElementById("thumb-url").value.trim();
-      const tgLink = document.getElementById("tg-link").value.trim();
-      const ads = document.getElementById("ad-count").value;
-      const quality = document.getElementById("vid-quality").value;
-
-      if (!title || !tgLink) {
-        alert("অনুগ্রহ করে ভিডিওর টাইটেল এবং টেলিগ্রাম বট লিংক দিন!");
-        return;
-      }
-
-      if (editId) {
-        const index = videos.findIndex(v => v.id == editId);
-        if (index !== -1) {
-          videos[index] = {
-            ...videos[index],
-            title,
-            duration,
-            views,
-            thumbType,
-            thumbUrl,
-            tgLink,
-            ads,
-            quality
-          };
-        }
-        alert("✅ ভিডিওর তথ্য সফলভাবে আপডেট হয়েছে!");
-      } else {
-        const newVid = {
-          id: Date.now(),
-          title,
-          duration,
-          views,
-          thumbType,
-          thumbUrl,
-          tgLink,
-          ads,
-          quality,
-          category: "daily"
-        };
-        videos.unshift(newVid);
-        alert("✅ নতুন ভিডিও যুক্ত হয়েছে!");
-      }
-
-      localStorage.setItem("viral_videos", JSON.stringify(videos));
-      updateStats();
-      renderVideos();
-      resetForm();
-    }
-
-    function editVideo(id) {
-      const vid = videos.find(v => v.id === id);
-      if (!vid) return;
-
-      document.getElementById("edit-video-id").value = vid.id;
-      document.getElementById("vid-title").value = vid.title;
-      document.getElementById("vid-duration").value = vid.duration;
-      document.getElementById("vid-views").value = vid.views;
-      document.getElementById("thumb-type").value = vid.thumbType || "image";
-      document.getElementById("thumb-url").value = vid.thumbUrl || "";
-      document.getElementById("tg-link").value = vid.tgLink || "";
-      document.getElementById("ad-count").value = vid.ads || "2";
-      document.getElementById("vid-quality").value = vid.quality || "1080p";
-
-      document.getElementById("form-header-title").innerText = "✏️ ভিডিও তথ্য এডিট করুন";
-      document.getElementById("save-btn").innerText = "পরিবর্তন সেভ করুন (Update)";
-      document.getElementById("cancel-edit-btn").style.display = "block";
-
-      const uploadBtn = document.getElementById("tab-btn-upload");
-      switchTab("upload-tab", uploadBtn);
-    }
-
-    function resetForm() {
-      document.getElementById("edit-video-id").value = "";
-      document.getElementById("vid-title").value = "";
-      document.getElementById("vid-duration").value = "";
-      document.getElementById("vid-views").value = "10";
-      document.getElementById("thumb-type").value = "image";
-      document.getElementById("thumb-url").value = "";
-      document.getElementById("thumb-file").value = "";
-      document.getElementById("tg-link").value = "";
-      document.getElementById("ad-count").value = "2";
-      document.getElementById("vid-quality").value = "1080p";
-
-      document.getElementById("form-header-title").innerText = "🎬 নতুন ভিডিও পোস্ট ও শর্ট লিংক তৈরি";
-      document.getElementById("save-btn").innerText = "সেভ করুন এবং টেলিগ্রাম লিংক তৈরি করুন";
-      document.getElementById("cancel-edit-btn").style.display = "none";
-    }
-
-    function filterVideos(type) {
-      currentFilter = type;
-      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-      document.getElementById("pill-" + type).classList.add("active");
-      renderVideos();
-    }
-
-    function renderVideos() {
-      const container = document.getElementById("video-list-container");
-      container.innerHTML = "";
-
-      const filtered = videos.filter(v => currentFilter === "all" || v.category === currentFilter);
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:#9ca3af; font-size:13px; padding:20px;">এই ক্যাটাগরিতে কোনো ভিডিও নেই।</p>`;
-        return;
-      }
-
-      filtered.forEach(v => {
-        container.innerHTML += `
-          <div class="video-item">
-            <div class="video-info">
-              <h4>${v.title}</h4>
-              <div class="video-meta">
-                <span class="badge-tag">${v.quality}</span>
-                <span>⏱ ${v.duration}</span>
-                <span>👁 ${v.views} ভিউ</span>
-                <span>📺 ${v.ads} অ্যাড</span>
-              </div>
-            </div>
-            <div class="action-btns">
-              <button class="btn-edit" onclick="editVideo(${v.id})">এডিট</button>
-              <button class="btn-delete" onclick="deleteVideo(${v.id})">ডিলিট</button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function deleteVideo(id) {
-      if (confirm("আপনি কি নিশ্চিতভাবে এই ভিডিওটি ডিলিট করতে চান?")) {
-        videos = videos.filter(v => v.id !== id);
-        localStorage.setItem("viral_videos", JSON.stringify(videos));
-        updateStats();
-        renderVideos();
-      }
-    }
-
-    function updateStats() {
-      document.getElementById("count-daily").innerText = videos.filter(v => v.category === "daily").length;
-      document.getElementById("count-trending").innerText = videos.filter(v => v.category === "trending").length;
-      document.getElementById("count-all").innerText = videos.length;
-    }
-
-    function saveSettings() {
-      const newPass = document.getElementById("new-password-input").value.trim();
-      const logoUrl = document.getElementById("logo-url-input").value.trim();
-
-      if (newPass) {
-        localStorage.setItem("admin_pass", newPass);
-      }
-      if (logoUrl) {
-        localStorage.setItem("admin_logo", logoUrl);
-      }
-      alert("✅ সেটিংস সেভ হয়েছে! পেজ রিলোড হচ্ছে...");
-      location.reload();
-    }
-  </script>
-</body>
-</html>
+     
