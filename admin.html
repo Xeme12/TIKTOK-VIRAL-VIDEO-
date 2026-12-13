@@ -21,21 +21,6 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-
-    // উদাহরণ: 'items' পাথে ডেটা লেখা (অ্যাডমিন প্যানেলের জন্য)
-    function saveItem(id, title, url) {
-      return db.ref("items/" + id).set({
-        title: title,
-        url: url,
-        updatedAt: Date.now()
-      });
-    }
-
-    // উদাহরণ: 'items' পাথ থেকে লাইভ ডেটা পড়া (ওয়েবসাইটের জন্য)
-    db.ref("items").on("value", (snapshot) => {
-      const data = snapshot.val();
-      console.log("Live Data:", data);
-    });
   </script>
 
   <style>
@@ -66,7 +51,6 @@
       overflow-x: hidden;
     }
 
-    /* Loading Screen */
     #loading-screen {
       position: fixed;
       inset: 0;
@@ -132,7 +116,6 @@
       to { width: 100%; }
     }
 
-    /* Login Screen */
     #login-screen {
       display: none;
       min-height: 100vh;
@@ -164,7 +147,6 @@
       margin-bottom: 20px;
     }
 
-    /* Main Admin Screen */
     #admin-screen {
       display: none;
       max-width: 640px;
@@ -172,7 +154,6 @@
       padding: 16px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -204,7 +185,6 @@
       cursor: pointer;
     }
 
-    /* 3 Equal Stats Boxes */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -239,7 +219,6 @@
       color: var(--text-muted);
     }
 
-    /* Navigation Tabs */
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -265,7 +244,6 @@
       border-color: var(--gold);
     }
 
-    /* Sections */
     .section-panel {
       display: none;
       background: var(--card-bg);
@@ -321,7 +299,6 @@
       border-color: var(--gold);
     }
 
-    /* Equal 2-Column Row Alignment */
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -376,7 +353,6 @@
       display: none;
     }
 
-    /* Video List & Edit/Delete Manager */
     .filter-pills {
       display: flex;
       gap: 8px;
@@ -517,7 +493,6 @@
       <button class="btn-logout" onclick="logout()">লগআউট</button>
     </div>
 
-    <!-- 3 Equal Filter/Counter Boxes -->
     <div class="stats-grid">
       <div class="stat-box" onclick="jumpToManage('daily')">
         <div class="stat-num" id="count-daily">1</div>
@@ -533,7 +508,6 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <div class="nav-tabs">
       <button class="tab-btn active" id="tab-btn-upload" onclick="switchTab('upload-tab', this)">+ নতুন লিংক তৈরি</button>
       <button class="tab-btn" id="tab-btn-manage" onclick="switchTab('manage-tab', this)">ভিডিও এডিট ও ডিলিট</button>
@@ -585,7 +559,6 @@
         <span class="hint-text">* ইউজার অ্যাড দেখে আনলক করার পর এই বট লিংকে চলে যাবে।</span>
       </div>
 
-      <!-- Equal Aligned 2-Column Row -->
       <div class="row-2">
         <div class="form-group">
           <label>আনলক অ্যাড সংখ্যা</label>
@@ -649,7 +622,7 @@
       return localStorage.getItem("admin_pass") || DEFAULT_PASS;
     }
 
-    let videos = JSON.parse(localStorage.getItem("viral_videos")) || [
+    const DEFAULT_ADMIN_VIDEOS = [
       {
         id: 1,
         title: "ভাইরাল টিকটক ক্লিপ ২০২৬",
@@ -676,16 +649,59 @@
       }
     ];
 
+    let videos = JSON.parse(localStorage.getItem("viral_videos")) || DEFAULT_ADMIN_VIDEOS;
     let currentFilter = "all";
+
+    function normalizeList(rawData) {
+      if (!rawData) return [];
+      if (Array.isArray(rawData)) return rawData.filter(Boolean);
+      if (typeof rawData === "object") return Object.values(rawData).filter(Boolean);
+      return [];
+    }
+
+    function applyLogoUI(logoUrl) {
+      if (!logoUrl) return;
+      const img = document.getElementById("custom-logo");
+      img.src = logoUrl;
+      img.style.display = "block";
+      document.getElementById("default-logo-text").style.display = "none";
+    }
+
+    function persistVideosEverywhere(list) {
+      videos = list;
+      localStorage.setItem("viral_videos", JSON.stringify(videos));
+      return db.ref("viral_videos").set(videos).catch((err) => {
+        console.error("Firebase write error:", err);
+      });
+    }
+
+    function bindFirebaseAdminSync() {
+      db.ref("viral_videos").on("value", (snapshot) => {
+        const remoteList = normalizeList(snapshot.val());
+        if (remoteList.length > 0) {
+          videos = remoteList;
+          localStorage.setItem("viral_videos", JSON.stringify(videos));
+          updateStats();
+          renderVideos();
+        }
+      });
+
+      db.ref("viral_site_settings").on("value", (snapshot) => {
+        const settings = snapshot.val();
+        if (settings && settings.logoUrl) {
+          localStorage.setItem("admin_logo", settings.logoUrl);
+          applyLogoUI(settings.logoUrl);
+        }
+      });
+    }
 
     window.addEventListener("load", () => {
       const savedLogo = localStorage.getItem("admin_logo");
       if (savedLogo) {
-        const img = document.getElementById("custom-logo");
-        img.src = savedLogo;
-        img.style.display = "block";
-        document.getElementById("default-logo-text").style.display = "none";
+        applyLogoUI(savedLogo);
       }
+
+      bindFirebaseAdminSync();
 
       setTimeout(() => {
         document.getElementById("loading-screen").classList.add("hidden");
@@ -759,11 +775,13 @@
         return;
       }
 
+      let updatedList = [...videos];
+
       if (editId) {
-        const index = videos.findIndex(v => v.id == editId);
+        const index = updatedList.findIndex(v => String(v.id) === String(editId));
         if (index !== -1) {
-          videos[index] = {
-            ...videos[index],
+          updatedList[index] = {
+            ...updatedList[index],
             title,
             duration,
             views,
@@ -774,6 +792,7 @@
             quality
           };
         }
+        persistVideosEverywhere(updatedList);
         alert("✅ ভিডিওর তথ্য সফলভাবে আপডেট হয়েছে!");
       } else {
         const newVid = {
@@ -786,20 +805,21 @@
           tgLink,
           ads,
           quality,
-          category: "daily"
+          category: "daily",
+          date: Date.now()
         };
-        videos.unshift(newVid);
+        updatedList.unshift(newVid);
+        persistVideosEverywhere(updatedList);
         alert("✅ নতুন ভিডিও যুক্ত হয়েছে!");
       }
 
-      localStorage.setItem("viral_videos", JSON.stringify(videos));
       updateStats();
       renderVideos();
       resetForm();
     }
 
     function editVideo(id) {
-      const vid = videos.find(v => v.id === id);
+      const vid = videos.find(v => String(v.id) === String(id));
       if (!vid) return;
 
       document.getElementById("edit-video-id").value = vid.id;
@@ -878,8 +898,8 @@
 
     function deleteVideo(id) {
       if (confirm("আপনি কি নিশ্চিতভাবে এই ভিডিওটি ডিলিট করতে চান?")) {
-        videos = videos.filter(v => v.id !== id);
-        localStorage.setItem("viral_videos", JSON.stringify(videos));
+        const updatedList = videos.filter(v => String(v.id) !== String(id));
+        persistVideosEverywhere(updatedList);
         updateStats();
         renderVideos();
       }
@@ -900,6 +920,9 @@
       }
       if (logoUrl) {
         localStorage.setItem("admin_logo", logoUrl);
+        db.ref("viral_site_settings/logoUrl").set(logoUrl).catch((err) => {
+          console.error("Logo sync error:", err);
+        });
       }
       alert("✅ সেটিংস সেভ হয়েছে! পেজ রিলোড হচ্ছে...");
       location.reload();
