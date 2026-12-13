@@ -7,32 +7,23 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Firebase Compat SDK (HTML/JS প্রজেক্টের জন্য) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-<script>
-  const firebaseConfig = {
-    databaseURL: "https://viral-video-in-bangladesh-default-rtdb.firebaseio.com/"
-  };
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCIZtOl8FkL9zQ9xib-CPpYn3KnVBTkhuQ",
+        authDomain: "viral-video-in-bangladesh.firebaseapp.com",
+        databaseURL: "https://viral-video-in-bangladesh-default-rtdb.firebaseio.com",
+        projectId: "viral-video-in-bangladesh",
+        storageBucket: "viral-video-in-bangladesh.firebasestorage.app",
+        messagingSenderId: "210528475181",
+        appId: "1:210528475181:web:8ec0853aba3e91ece7c0a4"
+      };
 
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.database();
-
-  // উদাহরণ: 'items' পাথে ডেটা লেখা (অ্যাডমিন প্যানেলের জন্য)
-  function saveItem(id, title, url) {
-    return db.ref("items/" + id).set({
-      title: title,
-      url: url,
-      updatedAt: Date.now()
-    });
-  }
-
-  // উদাহরণ: 'items' পাথ থেকে লাইভ ডেটা পড়া (ওয়েবসাইটের জন্য)
-  db.ref("items").on("value", (snapshot) => {
-    const data = snapshot.val();
-    console.log("Live Data:", data);
-  });
-</script>
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+    </script>
 
     <style>
         :root {
@@ -63,7 +54,6 @@
             overflow-x: hidden;
         }
 
-        /* Loading Screen */
         #loader {
             position: fixed;
             inset: 0;
@@ -127,7 +117,6 @@
             color: var(--text-muted);
         }
 
-        /* Top Bar & Header */
         .top-controls {
             display: flex;
             justify-content: space-between;
@@ -187,7 +176,6 @@
             margin-top: 4px;
         }
 
-        /* Invite Banner on Home */
         .invite-banner {
             margin: 0 16px 14px;
             background: linear-gradient(135deg, #231b0f 0%, #17120b 100%);
@@ -224,7 +212,6 @@
             white-space: nowrap;
         }
 
-        /* Search & Filter Controls */
         .search-filter-wrap {
             padding: 0 16px;
             margin-bottom: 14px;
@@ -286,7 +273,6 @@
             border-color: var(--gold-light);
         }
 
-        /* Active Video Player / Preview Card */
         .player-section {
             padding: 0 16px;
             margin-bottom: 22px;
@@ -371,7 +357,6 @@
             justify-content: space-between;
         }
 
-        /* Action Buttons Row */
         .action-row {
             display: flex;
             gap: 10px;
@@ -444,7 +429,6 @@
             margin-bottom: 12px;
         }
 
-        /* Unlock Guide Box */
         .unlock-guide-box {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -541,7 +525,6 @@
             border-radius: 8px;
         }
 
-        /* Unlocked Complete Banner inside Guide */
         .unlock-complete-banner {
             background: linear-gradient(135deg, rgba(40, 167, 69, 0.18), rgba(25, 110, 45, 0.12));
             border: 1px solid rgba(46, 204, 113, 0.45);
@@ -582,13 +565,6 @@
             margin-top: 2px;
         }
 
-        /* =========================================================
-           TIMED INTERSTITIAL AD MODAL (EXACT SCREENSHOT LAYOUT)
-           - Reverse Countdown: 00:15 -> 00:00 (bottom center pill)
-           - Large Pill-Button Progress Bar: 0% -> 100% (reaches 100% at 10)
-           - At 00:09: Cross (✕) button & Visit Link button appear
-           - At 00:00: Auto-dismisses to 2s transition screen -> 2nd ad
-        ========================================================= */
         .interstitial-overlay {
             position: fixed;
             inset: 0;
@@ -604,7 +580,6 @@
             display: flex;
         }
 
-        /* Loading / Transition screen between Ads */
         .ad-loading-screen {
             position: absolute;
             inset: 0;
@@ -638,7 +613,6 @@
             color: #f3efe6;
         }
 
-        /* Ad Top Bar (Cross button appears at 00:09) */
         .ad-top-bar {
             position: relative;
             z-index: 20004;
@@ -685,7 +659,6 @@
             to { transform: scale(1); opacity: 1; }
         }
 
-        /* Non-clickable main ad creative body (prevents accidental clicks on photo/card) */
         .ad-creative-container {
             flex: 1;
             display: flex;
@@ -766,7 +739,6 @@
             color: var(--gold-light);
         }
 
-        /* Bottom Area: Compact Visit Link CTA + Large Button-Style Percentage Progress Box + 00:15 Reverse Timer Pill */
         .ad-bottom-area {
             position: relative;
             z-index: 20004;
@@ -805,7 +777,6 @@
             display: inline-flex;
         }
 
-        /* Large Button-Style Percentage Loader Box (Exact Match to Screenshot) */
         .ad-big-progress-box {
             position: relative;
             width: 100%;
@@ -845,7 +816,6 @@
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
         }
 
-        /* Bottom-Center Reverse Countdown Pill (00:15 -> 00:00) */
         .ad-bottom-timer-pill {
             background: #232833;
             border: 1px solid #323949;
@@ -858,7 +828,6 @@
             letter-spacing: 0.6px;
         }
 
-        /* Vertical Feed Sections */
         .section-block {
             padding: 0 16px;
             margin-bottom: 22px;
@@ -1033,7 +1002,6 @@
             font-size: 16px;
         }
 
-        /* Profile & Favorites Views */
         .view-container {
             display: none;
         }
@@ -1151,7 +1119,6 @@
             cursor: pointer;
         }
 
-        /* Bottom Navigation */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -1186,7 +1153,6 @@
             font-size: 18px;
         }
 
-        /* Toast Notification */
         .toast {
             position: fixed;
             top: 20px;
@@ -1208,7 +1174,6 @@
 </head>
 <body>
 
-    <!-- Loading Screen -->
     <div id="loader">
         <img id="loaderLogo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80" alt="Logo" class="loader-avatar">
         <div class="loader-title" id="loaderSiteTitle">Viral Video Bangladesh</div>
@@ -1221,27 +1186,17 @@
 
     <div id="toast" class="toast"></div>
 
-    <!-- =========================================================
-         TIMED INTERSTITIAL AD MODAL
-         - Reverse Countdown: 00:15 -> 00:00 (bottom center pill)
-         - Large Pill-Button Progress Bar: 0% -> 100% (reaches 100% at 10)
-         - At 00:09: Cross (✕) button & Visit Link CTA appear
-         - At 00:00: Auto-dismisses to 2s transition -> 2nd ad
-    ========================================================= -->
     <div id="interstitialAdModal" class="interstitial-overlay">
-        <!-- Loading / Transition screen between Ads -->
         <div id="adLoadingScreen" class="ad-loading-screen">
             <div class="ad-spinner"></div>
             <div class="ad-loading-text" id="adLoadingText">বিজ্ঞাপন লোড হচ্ছে... (1/2)</div>
         </div>
 
-        <!-- Top Bar with Step Indicator & Cross (✕) Button (appears at 00:09) -->
         <div class="ad-top-bar">
             <span class="ad-step-pill" id="adSubCountPill">বিজ্ঞাপন ১/২</span>
             <button id="adCloseBtn" class="ad-close-btn" onclick="dismissCurrentAd()">✕</button>
         </div>
 
-        <!-- Main Ad Body (Clicks intentionally disabled so user never gets accidental redirects on photo/card) -->
         <div class="ad-creative-container">
             <div class="ad-creative-card">
                 <img id="adCreativeImg" class="ad-creative-banner" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Ad Banner">
@@ -1259,7 +1214,6 @@
             </div>
         </div>
 
-        <!-- Bottom Area: Compact Visit Link CTA + Large Button-Style Percentage Box + 00:15 Reverse Countdown Pill -->
         <div class="ad-bottom-area">
             <a id="adCtaLinkBtn" class="ad-cta-link-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="openAdTargetUrl(event)">
                 Visit Link ↗
@@ -1272,7 +1226,6 @@
         </div>
     </div>
 
-    <!-- Top Controls -->
     <div class="top-controls">
         <button class="back-btn" onclick="switchTab('home')">⬅ ফিরে যান</button>
         <div class="credit-pill">
@@ -1281,15 +1234,12 @@
         </div>
     </div>
 
-    <!-- Brand Banner -->
     <div class="brand-banner">
         <h1 id="bannerSiteTitle">VIRAL VIDEO<br>BANGLADESH</h1>
         <p id="bannerSubTitle">PREMIUM VIRAL CONTENT</p>
     </div>
 
-    <!-- HOME VIEW -->
     <div id="view-home" class="view-container active">
-        <!-- Referral Invite Banner -->
         <div class="invite-banner">
             <div class="invite-text-box">
                 <h4>🎁 বন্ধুদের ইনভাইট করুন</h4>
@@ -1298,7 +1248,6 @@
             <button class="invite-btn" onclick="switchTab('profile')">Invite</button>
         </div>
 
-        <!-- Search & Category Filter Bar -->
         <div class="search-filter-wrap">
             <div class="search-box">
                 <span>🔍</span>
@@ -1311,7 +1260,6 @@
             </div>
         </div>
 
-        <!-- Direct URL / Selected Video Player & Unlock Section -->
         <div class="player-section" id="directPlayerSection">
             <div class="active-video-title" id="activeTitle">লোড হচ্ছে...</div>
 
@@ -1329,7 +1277,6 @@
                 <span style="cursor:pointer; text-decoration:underline;" onclick="copyVideoShareLink(currentVideoId)">🔗 লিংক কপি</span>
             </div>
 
-            <!-- Main Action Button & Use Credit -->
             <div class="action-row">
                 <button id="mainActionBtn" class="main-action-btn btn-locked" onclick="handleMainAction(currentVideoId)">
                     🔒 UNLOCK (0/2)
@@ -1344,7 +1291,6 @@
                 ⏳ ডাউনলোডের সময় বাকি: <span id="countdownText">1439:59</span>
             </div>
 
-            <!-- Unlock Complete Banner -->
             <div class="unlock-complete-banner" id="unlockCompleteBanner">
                 <div class="unlock-complete-icon">🔓</div>
                 <div class="unlock-complete-info">
@@ -1353,7 +1299,6 @@
                 </div>
             </div>
 
-            <!-- Unlock Guide Box -->
             <div class="unlock-guide-box" id="unlockGuideBox">
                 <div class="guide-header">
                     <span id="guideHeaderTitle">☰ আনলক গাইড</span>
@@ -1384,41 +1329,30 @@
             </div>
         </div>
 
-        <!-- Vertical Scroll Down Feed Sections -->
         <div class="section-block">
-            <div class="section-title">
-                <span>⚡ নতুন ভিডিও</span>
-            </div>
+            <div class="section-title"><span>⚡ নতুন ভিডিও</span></div>
             <div class="vertical-feed-list" id="grid-new"></div>
         </div>
 
         <div class="section-block">
-            <div class="section-title">
-                <span>🔥 মোস্ট ট্রেন্ডিং</span>
-            </div>
+            <div class="section-title"><span>🔥 মোস্ট ট্রেন্ডিং</span></div>
             <div class="vertical-feed-list" id="grid-trending"></div>
         </div>
 
         <div class="section-block">
-            <div class="section-title">
-                <span>🎬 সব ভিডিও</span>
-            </div>
+            <div class="section-title"><span>🎬 সব ভিডিও</span></div>
             <div class="vertical-feed-list" id="grid-more"></div>
         </div>
     </div>
 
-    <!-- FAVORITES VIEW -->
     <div id="view-fav" class="view-container">
         <div class="section-block">
-            <div class="section-title">
-                <span>❤️ পছন্দের ভিডিও তালিকা</span>
-            </div>
+            <div class="section-title"><span>❤️ পছন্দের ভিডিও তালিকা</span></div>
             <div class="vertical-feed-list" id="grid-fav"></div>
             <p id="emptyFavMsg" style="text-align:center; color:var(--text-muted); margin-top:30px; font-size:14px;">কোনো ভিডিও পছন্দ করা হয়নি।</p>
         </div>
     </div>
 
-    <!-- PROFILE VIEW -->
     <div id="view-profile" class="view-container">
         <div class="profile-card">
             <div class="profile-avatar" id="profileAvatarBox">👤</div>
@@ -1455,7 +1389,6 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
     <div class="bottom-nav">
         <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
             <span class="nav-icon">🏠</span>
@@ -1556,12 +1489,19 @@
             }
         ];
 
+        function normalizeList(rawData) {
+            if (!rawData) return [];
+            if (Array.isArray(rawData)) return rawData.filter(Boolean);
+            if (typeof rawData === 'object') return Object.values(rawData).filter(Boolean);
+            return [];
+        }
+
         function loadVideosData() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEYS.VIDEOS);
                 if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    const parsed = normalizeList(JSON.parse(raw));
+                    if (parsed.length > 0) return parsed;
                 }
             } catch (e) {
                 console.error("Failed to load videos:", e);
@@ -1574,27 +1514,32 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEYS.ADS);
                 if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    const parsed = normalizeList(JSON.parse(raw));
+                    if (parsed.length > 0) return parsed;
                 }
             } catch (e) {}
             return DEFAULT_ADS_LIST;
         }
 
+        function applySettingsObj(settings) {
+            if (!settings || typeof settings !== 'object') return;
+            if (settings.siteName) {
+                document.title = settings.siteName;
+                document.getElementById('loaderSiteTitle').innerText = settings.siteName;
+                document.getElementById('bannerSiteTitle').innerText = settings.siteName.toUpperCase();
+            }
+            if (settings.siteTagline) {
+                document.getElementById('bannerSubTitle').innerText = settings.siteTagline.toUpperCase();
+            }
+            if (settings.logoUrl) {
+                document.getElementById('loaderLogo').src = settings.logoUrl;
+            }
+        }
+
         function applyAdminSettings() {
             try {
                 const settings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
-                if (settings.siteName) {
-                    document.title = settings.siteName;
-                    document.getElementById('loaderSiteTitle').innerText = settings.siteName;
-                    document.getElementById('bannerSiteTitle').innerText = settings.siteName.toUpperCase();
-                }
-                if (settings.siteTagline) {
-                    document.getElementById('bannerSubTitle').innerText = settings.siteTagline.toUpperCase();
-                }
-                if (settings.logoUrl) {
-                    document.getElementById('loaderLogo').src = settings.logoUrl;
-                }
+                applySettingsObj(settings);
             } catch (e) {
                 console.error("Settings sync error:", e);
             }
@@ -1696,10 +1641,47 @@
             showToast('🎉 নতুন রেফারেল সফল! ১টি ক্রেডিট যুক্ত হয়েছে।');
         }
 
+        function syncFirebaseRealtime() {
+            try {
+                db.ref("viral_videos").on("value", (snapshot) => {
+                    const list = normalizeList(snapshot.val());
+                    if (list.length > 0) {
+                        videosData = list;
+                        localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(videosData));
+                        if (!currentVideoId || !videosData.some(v => String(v.id) === String(currentVideoId))) {
+                            currentVideoId = videosData[0].id;
+                            selectVideo(currentVideoId, false);
+                        } else {
+                            updateUnlockUI();
+                            renderAllGrids();
+                        }
+                    }
+                });
+
+                db.ref("viral_site_settings").on("value", (snapshot) => {
+                    const val = snapshot.val();
+                    if (val && typeof val === 'object') {
+                        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(val));
+                        applySettingsObj(val);
+                    }
+                });
+
+                db.ref("viral_ads_config").on("value", (snapshot) => {
+                    const ads = normalizeList(snapshot.val());
+                    if (ads.length > 0) {
+                        localStorage.setItem(STORAGE_KEYS.ADS, JSON.stringify(ads));
+                    }
+                });
+            } catch (e) {
+                console.error("Firebase sync error:", e);
+            }
+        }
+
         window.addEventListener('load', () => {
             applyAdminSettings();
             initTelegramUser();
             processIncomingReferral();
+            syncFirebaseRealtime();
 
             const urlParams = new URLSearchParams(window.location.search);
             const startParam = tg.initDataUnsafe?.start_param || urlParams.get('v') || urlParams.get('id');
@@ -1861,14 +1843,6 @@
             }
         }
 
-        /* =========================================================
-           TIMED INTERSTITIAL AD FLOW ENGINE (REVERSE 15s -> 0s)
-           - Bottom timer counts down: 00:15, 00:14, 00:13, 00:12, 00:11, 00:10...
-           - Large blue box loads 0% -> 100% by 00:10 (6 seconds)
-           - At 00:09: Cross (✕) & Visit Link button appear
-           - Counts down 8, 7, 6, 5, 4, 3, 2, 1 -> at 00:00 auto-advances
-           - 2-second transition screen before 2nd ad
-        ========================================================= */
         let activeAdSession = null;
 
         function handleMainAction(targetVidId = currentVideoId) {
@@ -1936,7 +1910,6 @@
                 loadingText.innerText = 'বিজ্ঞাপন লোড হচ্ছে... (1/2)';
                 activeAdSession.autoCloseTimeout = setTimeout(() => showAdCreative(subIndex), 850);
             } else {
-                // 2-second transition before 2nd ad
                 let gapSec = 2;
                 loadingText.innerText = `পরবর্তী বিজ্ঞাপন ${gapSec} সেকেন্ডে শুরু হবে...`;
                 activeAdSession.timerInterval = setInterval(() => {
@@ -1980,9 +1953,8 @@
 
             document.getElementById('adLoadingScreen').style.display = 'none';
 
-            // Reverse countdown: 15 -> 14 -> 13 -> 12 -> 11 -> 10 (100% loaded at 10) -> 9 (cross ❌ shows) -> 8..1 -> 0 (auto-next)
             const totalAdDurationMs = 15000;
-            const loadCompleteAtMs = 5000; // Reaches 100% right as timer hits 00:10
+            const loadCompleteAtMs = 5000;
             const tickMs = 200;
             const startTime = Date.now();
             let buttonsRevealed = false;
@@ -1992,10 +1964,8 @@
                 const elapsed = Date.now() - startTime;
                 const remainingSec = Math.max(0, Math.ceil((totalAdDurationMs - elapsed) / 1000));
 
-                // Update bottom-center reverse timer pill: 00:15 -> 00:00
                 timerPill.innerText = `00:${String(remainingSec).padStart(2, '0')}`;
 
-                // Update large progress box: 0% -> 100% by 00:10
                 const pct = Math.min(100, Math.round((elapsed / loadCompleteAtMs) * 100));
                 percentFill.style.width = `${pct}%`;
                 percentLabel.innerText = `${pct}%`;
@@ -2005,14 +1975,12 @@
                     percentLabel.innerText = '100%';
                 }
 
-                // At 00:09: Show Cross (✕) & Visit Link CTA button
                 if (remainingSec <= 9 && !buttonsRevealed) {
                     buttonsRevealed = true;
                     closeBtn.classList.add('visible');
                     ctaBtn.classList.add('visible');
                 }
 
-                // After 8, 7, 6, 5, 4, 3, 2, 1 -> when timer reaches 00:00, automatically advance to 2s transition / 2nd ad
                 if (elapsed >= totalAdDurationMs) {
                     dismissCurrentAd();
                 }
