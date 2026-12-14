@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ভাইরাল ভিডিও হাব</title>
+    <title>সব ভাইরাল ভিডিও ফ্রি</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Firebase Compat SDK (HTML/JS প্রজেক্টের জন্য) -->
+    <!-- Firebase Compat SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -67,13 +67,14 @@
         }
 
         .loader-avatar {
-            width: 90px;
-            height: 90px;
+            width: 108px;
+            height: 108px;
             border-radius: 50%;
             border: 3px solid var(--gold-primary);
-            box-shadow: 0 0 25px rgba(229, 184, 75, 0.4);
+            box-shadow: 0 0 28px rgba(229, 184, 75, 0.45);
             margin-bottom: 16px;
             object-fit: cover;
+            background: #14100a;
         }
 
         .loader-title {
@@ -104,7 +105,7 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-            animation: loadProgress 1.2s ease-out forwards;
+            animation: loadProgress 1.1s ease-out forwards;
         }
 
         @keyframes loadProgress {
@@ -156,24 +157,40 @@
             background: linear-gradient(180deg, #241c10 0%, #14100a 100%);
             border: 1px solid var(--card-border);
             border-radius: 16px;
-            padding: 16px 12px;
-            text-align: center;
+            padding: 14px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
 
+        .brand-banner-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .brand-banner-text {
+            text-align: left;
+        }
+
         .brand-banner h1 {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--gold-light);
-            letter-spacing: 1px;
-            line-height: 1.3;
+            letter-spacing: 0.5px;
+            line-height: 1.25;
         }
 
         .brand-banner p {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--gold-primary);
-            letter-spacing: 2px;
-            margin-top: 4px;
+            letter-spacing: 1.5px;
+            margin-top: 2px;
         }
 
         .invite-banner {
@@ -359,7 +376,7 @@
 
         .action-row {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: stretch;
             margin-bottom: 10px;
         }
@@ -368,14 +385,14 @@
             flex: 1;
             border: none;
             border-radius: 12px;
-            padding: 14px;
-            font-size: 15px;
+            padding: 14px 10px;
+            font-size: 14.5px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             transition: transform 0.15s ease;
         }
 
@@ -405,7 +422,7 @@
             background: #241e14;
             border: 1px solid var(--card-border);
             border-radius: 12px;
-            padding: 8px 12px;
+            padding: 8px 10px;
             color: var(--gold-light);
             font-size: 11px;
             font-weight: 600;
@@ -414,11 +431,11 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            min-width: 78px;
+            min-width: 68px;
         }
 
         .credit-action-btn span.icon {
-            font-size: 18px;
+            font-size: 17px;
             margin-bottom: 2px;
         }
 
@@ -565,6 +582,7 @@
             margin-top: 2px;
         }
 
+        /* INTERSTITIAL AD MODAL */
         .interstitial-overlay {
             position: fixed;
             inset: 0;
@@ -665,7 +683,6 @@
             flex-direction: column;
             justify-content: center;
             padding: 6px 14px;
-            pointer-events: none;
             overflow: hidden;
         }
 
@@ -678,11 +695,12 @@
             max-width: 440px;
             width: 100%;
             margin: 0 auto;
+            cursor: pointer;
         }
 
         .ad-creative-banner {
             width: 100%;
-            height: 230px;
+            height: 225px;
             object-fit: cover;
             display: block;
             background: #141820;
@@ -753,14 +771,14 @@
         .ad-cta-link-btn {
             pointer-events: auto;
             width: auto;
-            min-width: 155px;
-            max-width: 220px;
+            min-width: 175px;
+            max-width: 240px;
             background: linear-gradient(135deg, #2ecc71, #1e9e54);
             color: #fff;
             border: none;
             border-radius: 10px;
-            padding: 8px 18px;
-            font-size: 13.5px;
+            padding: 10px 22px;
+            font-size: 14px;
             font-weight: 700;
             text-align: center;
             text-decoration: none;
@@ -781,8 +799,8 @@
             position: relative;
             width: 100%;
             max-width: 440px;
-            height: 54px;
-            background: #7d8b9e;
+            height: 52px;
+            background: #2f3846;
             border-radius: 14px;
             overflow: hidden;
             display: flex;
@@ -797,19 +815,19 @@
             left: 0;
             bottom: 0;
             width: 0%;
-            background: #53a8e2;
+            background: #489fe0;
             transition: width 0.2s linear, background-color 0.3s ease;
         }
 
         .ad-big-progress-fill.complete {
-            background: #3aa0e8;
+            background: #2ecc71;
         }
 
         .ad-big-progress-text {
             position: relative;
             z-index: 2;
             font-family: 'Poppins', sans-serif;
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 600;
             color: #ffffff;
             letter-spacing: 0.5px;
@@ -1175,8 +1193,8 @@
 <body>
 
     <div id="loader">
-        <img id="loaderLogo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80" alt="Logo" class="loader-avatar">
-        <div class="loader-title" id="loaderSiteTitle">Viral Video Bangladesh</div>
+        <img id="loaderLogo" src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80'" alt="Logo" class="loader-avatar">
+        <div class="loader-title" id="loaderSiteTitle">সব ভাইরাল ভিডিও ফ্রি</div>
         <div class="loader-sub">✦ CONNECTING TO VIRAL WORLD ✦</div>
         <div class="progress-bar-wrap">
             <div class="progress-bar-fill"></div>
@@ -1186,6 +1204,7 @@
 
     <div id="toast" class="toast"></div>
 
+    <!-- INTERSTITIAL AD OVERLAY -->
     <div id="interstitialAdModal" class="interstitial-overlay">
         <div id="adLoadingScreen" class="ad-loading-screen">
             <div class="ad-spinner"></div>
@@ -1198,25 +1217,25 @@
         </div>
 
         <div class="ad-creative-container">
-            <div class="ad-creative-card">
+            <div class="ad-creative-card" onclick="openAdTargetUrl(event)">
                 <img id="adCreativeImg" class="ad-creative-banner" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Ad Banner">
                 <div class="ad-creative-info">
                     <div class="ad-creative-title" id="adCreativeTitle">Smart Gaming & Entertainment</div>
                     <div class="ad-creative-desc" id="adCreativeDesc">Explore exclusive live bonuses, instant rewards, and 24/7 fast service.</div>
                     <div class="ad-sponsor-row">
-                        <span>Ad • 18+</span>
+                        <span>Sponsored • Telegram</span>
                     </div>
                 </div>
                 <div class="ad-sponsor-footer">
-                    <div class="ad-sponsor-badge-icon">★</div>
-                    <span id="adSponsorName">Sponsored Partner</span>
+                    <div class="ad-sponsor-badge-icon">✈</div>
+                    <span id="adSponsorName">Official Telegram Partner</span>
                 </div>
             </div>
         </div>
 
         <div class="ad-bottom-area">
-            <a id="adCtaLinkBtn" class="ad-cta-link-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="openAdTargetUrl(event)">
-                Visit Link ↗
+            <a id="adCtaLinkBtn" class="ad-cta-link-btn" href="#" onclick="openAdTargetUrl(event)">
+                Join Now ↗
             </a>
             <div class="ad-big-progress-box">
                 <div class="ad-big-progress-fill" id="adPercentFill"></div>
@@ -1235,8 +1254,11 @@
     </div>
 
     <div class="brand-banner">
-        <h1 id="bannerSiteTitle">VIRAL VIDEO<br>BANGLADESH</h1>
-        <p id="bannerSubTitle">PREMIUM VIRAL CONTENT</p>
+        <img id="bannerLogo" src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80'" alt="Brand" class="brand-banner-logo">
+        <div class="brand-banner-text">
+            <h1 id="bannerSiteTitle">সব ভাইরাল ভিডিও ফ্রি</h1>
+            <p id="bannerSubTitle">PREMIUM VIRAL CONTENT</p>
+        </div>
     </div>
 
     <div id="view-home" class="view-container active">
@@ -1274,16 +1296,20 @@
 
             <div class="duration-line">
                 <span>▶️ দৈর্ঘ্য: <span id="activeDurationText">00:00</span></span>
-                <span style="cursor:pointer; text-decoration:underline;" onclick="copyVideoShareLink(currentVideoId)">🔗 লিংক কপি</span>
+                <span style="cursor:pointer; text-decoration:underline;" onclick="copyVideoShareLink(currentVideoId)">🔗 শেয়ার লিংক</span>
             </div>
 
             <div class="action-row">
                 <button id="mainActionBtn" class="main-action-btn btn-locked" onclick="handleMainAction(currentVideoId)">
                     🔒 UNLOCK (0/2)
                 </button>
+                <button class="credit-action-btn" onclick="copyVideoShareLink(currentVideoId)">
+                    <span class="icon">🔗</span>
+                    <span>Share</span>
+                </button>
                 <button class="credit-action-btn" onclick="unlockWithCredit(currentVideoId)">
                     <span class="icon">🪙</span>
-                    <span>Use Credit</span>
+                    <span>Credit</span>
                 </button>
             </div>
 
@@ -1309,12 +1335,12 @@
                     <div class="step-item active" id="step1Node">
                         <div class="step-circle" id="step1Circle">1</div>
                         <div class="step-label">ধাপ ১</div>
-                        <div class="step-sub" id="step1Sub">২টি অ্যাড</div>
+                        <div class="step-sub">২টি অ্যাড</div>
                     </div>
                     <div class="step-item" id="step2Node">
                         <div class="step-circle" id="step2Circle">2</div>
                         <div class="step-label">ধাপ ২</div>
-                        <div class="step-sub" id="step2Sub">২টি অ্যাড</div>
+                        <div class="step-sub">২টি অ্যাড</div>
                     </div>
                     <div class="step-item" id="step3Node">
                         <div class="step-circle" id="step3Circle">⬇</div>
@@ -1380,7 +1406,7 @@
         </div>
 
         <div class="referral-box">
-            <div class="referral-box-title">🔗 আপনার রেফারেল ইউআরএল</div>
+            <div class="referral-box-title">🔗 আপনার টেলিগ্রাম বট রেফারেল লিংক</div>
             <div class="ref-link-display" id="referralLinkText">লোড হচ্ছে...</div>
             <div class="ref-btn-group">
                 <button class="ref-copy-btn" onclick="copyReferralLink()">📋 কপি করুন</button>
@@ -1421,20 +1447,24 @@
             DEVICE_FINGERPRINT: 'vvh_device_fp_v1'
         };
 
+        const DEFAULT_BOT_USERNAME = "StreetSprintRunBot";
+
         const DEFAULT_ADS_LIST = [
             {
                 title: "Earn By Smart Gaming & Rewards",
                 desc: "Join millions of players with instant deposit, 24/7 live support & fast withdrawal.",
-                sponsor: "Official Sponsor",
+                sponsor: "Official Telegram Bot",
+                buttonText: "Join Now",
                 bannerUrl: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80",
-                targetUrl: "https://t.me/viral_video_in_tiktok_mini_app_bot"
+                targetUrl: `https://t.me/${DEFAULT_BOT_USERNAME}`
             },
             {
-                title: "VIP Exclusive Club — 300% Welcome Bonus",
-                desc: "Safe fund system with 30 min guaranteed withdrawal and daily bonus plans.",
-                sponsor: "VIP Partner",
+                title: "VIP Exclusive Game — Play & Win",
+                desc: "Play directly inside Telegram Mini App and claim your daily free bonus now!",
+                sponsor: "Telegram Mini App",
+                buttonText: "Play Now",
                 bannerUrl: "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=600&q=80",
-                targetUrl: "https://t.me/viral_video_in_tiktok_mini_app_bot"
+                targetUrl: `https://t.me/${DEFAULT_BOT_USERNAME}`
             }
         ];
 
@@ -1447,7 +1477,7 @@
                 quality: "HD",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80",
-                tgLink: "https://t.me/viral_video_in_tiktok_mini_app_bot?start=vid_1",
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_1`,
                 category: "daily",
                 date: Date.now()
             },
@@ -1459,7 +1489,7 @@
                 quality: "4K",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&q=80",
-                tgLink: "https://t.me/viral_video_in_tiktok_mini_app_bot?start=vid_2",
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_2`,
                 category: "daily",
                 date: Date.now() - 10000
             },
@@ -1471,7 +1501,7 @@
                 quality: "HOT",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80",
-                tgLink: "https://t.me/viral_video_in_tiktok_mini_app_bot?start=vid_3",
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_3`,
                 category: "trending",
                 date: Date.now() - 20000
             },
@@ -1483,7 +1513,7 @@
                 quality: "TOP",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80",
-                tgLink: "https://t.me/viral_video_in_tiktok_mini_app_bot?start=vid_4",
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_4`,
                 category: "trending",
                 date: Date.now() - 30000
             }
@@ -1496,6 +1526,19 @@
             return [];
         }
 
+        function getSiteSettings() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function getActiveBotUsername() {
+            const settings = getSiteSettings();
+            return (settings.botUsername || DEFAULT_BOT_USERNAME).replace(/^@/, '');
+        }
+
         function loadVideosData() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEYS.VIDEOS);
@@ -1503,9 +1546,7 @@
                     const parsed = normalizeList(JSON.parse(raw));
                     if (parsed.length > 0) return parsed;
                 }
-            } catch (e) {
-                console.error("Failed to load videos:", e);
-            }
+            } catch (e) {}
             localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(DEFAULT_VIDEOS));
             return DEFAULT_VIDEOS;
         }
@@ -1526,23 +1567,17 @@
             if (settings.siteName) {
                 document.title = settings.siteName;
                 document.getElementById('loaderSiteTitle').innerText = settings.siteName;
-                document.getElementById('bannerSiteTitle').innerText = settings.siteName.toUpperCase();
-            }
-            if (settings.siteTagline) {
-                document.getElementById('bannerSubTitle').innerText = settings.siteTagline.toUpperCase();
+                document.getElementById('bannerSiteTitle').innerText = settings.siteName;
             }
             if (settings.logoUrl) {
                 document.getElementById('loaderLogo').src = settings.logoUrl;
+                document.getElementById('bannerLogo').src = settings.logoUrl;
             }
+            document.getElementById('referralLinkText').innerText = getUserReferralUrl();
         }
 
         function applyAdminSettings() {
-            try {
-                const settings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
-                applySettingsObj(settings);
-            } catch (e) {
-                console.error("Settings sync error:", e);
-            }
+            applySettingsObj(getSiteSettings());
         }
 
         function getDeviceFingerprint() {
@@ -1599,9 +1634,15 @@
 
         const currentUser = getCurrentTgUser();
 
+        // টেলিগ্রাম বট ডিপলিংক ফরম্যাটে রেফারেল URL
         function getUserReferralUrl() {
-            const baseUrl = window.location.origin + window.location.pathname;
-            return `${baseUrl}?ref=${encodeURIComponent(currentUser.id)}`;
+            const botUser = getActiveBotUsername();
+            return `https://t.me/${botUser}?start=ref_${encodeURIComponent(currentUser.id)}`;
+        }
+
+        function getVideoShareTelegramUrl(vidId) {
+            const botUser = getActiveBotUsername();
+            return `https://t.me/${botUser}?start=vid_${encodeURIComponent(vidId)}_ref_${encodeURIComponent(currentUser.id)}`;
         }
 
         function processIncomingReferral() {
@@ -1614,11 +1655,6 @@
 
             if (String(referrerId) === String(currentUser.id)) {
                 showToast('⚠️ নিজের রেফারেল লিংকে নিজে ক্রেডিট পাওয়া যায় না।');
-                return;
-            }
-
-            const ua = (navigator.userAgent || '').toLowerCase();
-            if (!ua || ua.includes('bot') || ua.includes('crawler') || ua.includes('headless')) {
                 return;
             }
 
@@ -1686,7 +1722,8 @@
             const urlParams = new URLSearchParams(window.location.search);
             const startParam = tg.initDataUnsafe?.start_param || urlParams.get('v') || urlParams.get('id');
             if (startParam) {
-                const normalizedId = String(startParam).replace(/^vid_/, '');
+                const vidMatch = String(startParam).match(/vid_([0-9]+)/);
+                const normalizedId = vidMatch ? vidMatch[1] : String(startParam).replace(/^vid_/, '');
                 const matched = videosData.find(v => String(v.id) === normalizedId);
                 if (matched) currentVideoId = matched.id;
             }
@@ -1699,18 +1736,7 @@
                 const loader = document.getElementById('loader');
                 loader.style.opacity = '0';
                 setTimeout(() => loader.style.display = 'none', 350);
-            }, 1000);
-        });
-
-        window.addEventListener('storage', (e) => {
-            if (e.key === STORAGE_KEYS.VIDEOS) {
-                videosData = loadVideosData();
-                renderAllGrids();
-                if (currentVideoId) updateUnlockUI();
-            }
-            if (e.key === STORAGE_KEYS.SETTINGS) {
-                applyAdminSettings();
-            }
+            }, 950);
         });
 
         function initTelegramUser() {
@@ -1772,14 +1798,10 @@
             document.getElementById('activeThumb').src = video.thumbUrl || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80';
             document.getElementById('activeViews').innerText = video.views;
             document.getElementById('activeDuration').innerText = video.duration || '02:00';
-            document.getElementById('activeDurationText').innerText = video.duration ? `${video.duration}` : '০২:০০';
+            document.getElementById('activeDurationText').innerText = video.duration || '০২:০০';
 
             const favBtn = document.getElementById('favBtn');
-            if (favorites.map(String).includes(String(vidId))) {
-                favBtn.classList.add('active');
-            } else {
-                favBtn.classList.remove('active');
-            }
+            favBtn.classList.toggle('active', favorites.map(String).includes(String(vidId)));
 
             updateUnlockUI();
             renderAllGrids();
@@ -1843,6 +1865,25 @@
             }
         }
 
+        // সরাসরি টেলিগ্রামের ভেতর বট/চ্যানেল/মিনি অ্যাপ ওপেন করার ফাংশন
+        function openInsideTelegram(url) {
+            if (!url) return;
+            const cleanUrl = url.trim();
+            if (cleanUrl.startsWith('https://t.me/') || cleanUrl.startsWith('http://t.me/') || cleanUrl.startsWith('tg://')) {
+                if (tg && typeof tg.openTelegramLink === 'function') {
+                    tg.openTelegramLink(cleanUrl);
+                } else {
+                    window.location.href = cleanUrl;
+                }
+            } else {
+                if (tg && typeof tg.openLink === 'function') {
+                    tg.openLink(cleanUrl);
+                } else {
+                    window.open(cleanUrl, '_blank', 'noopener,noreferrer');
+                }
+            }
+        }
+
         let activeAdSession = null;
 
         function handleMainAction(targetVidId = currentVideoId) {
@@ -1853,12 +1894,8 @@
 
             if (state.unlocked) {
                 showToast('📥 বটে নিয়ে যাওয়া হচ্ছে...');
-                const botLink = video.tgLink || `https://t.me/viral_video_in_tiktok_mini_app_bot?start=vid_${video.id}`;
-                if (tg.openTelegramLink) {
-                    tg.openTelegramLink(botLink);
-                } else {
-                    window.open(botLink, '_blank');
-                }
+                const botLink = video.tgLink || `https://t.me/${getActiveBotUsername()}?start=vid_${video.id}`;
+                openInsideTelegram(botLink);
                 return;
             }
 
@@ -1908,7 +1945,7 @@
 
             if (subIndex === 1) {
                 loadingText.innerText = 'বিজ্ঞাপন লোড হচ্ছে... (1/2)';
-                activeAdSession.autoCloseTimeout = setTimeout(() => showAdCreative(subIndex), 850);
+                activeAdSession.autoCloseTimeout = setTimeout(() => showAdCreative(subIndex), 800);
             } else {
                 let gapSec = 2;
                 loadingText.innerText = `পরবর্তী বিজ্ঞাপন ${gapSec} সেকেন্ডে শুরু হবে...`;
@@ -1932,10 +1969,11 @@
             document.getElementById('adCreativeImg').src = adItem.bannerUrl;
             document.getElementById('adCreativeTitle').innerText = adItem.title;
             document.getElementById('adCreativeDesc').innerText = adItem.desc;
-            document.getElementById('adSponsorName').innerText = adItem.sponsor || 'Sponsored';
+            document.getElementById('adSponsorName').innerText = adItem.sponsor || 'Official Telegram Partner';
             activeAdSession.currentAdUrl = adItem.targetUrl;
 
             const ctaBtn = document.getElementById('adCtaLinkBtn');
+            ctaBtn.innerHTML = `${adItem.buttonText || 'Join Now'} ↗`;
             ctaBtn.href = adItem.targetUrl;
             ctaBtn.classList.remove('visible');
 
@@ -1954,7 +1992,7 @@
             document.getElementById('adLoadingScreen').style.display = 'none';
 
             const totalAdDurationMs = 15000;
-            const loadCompleteAtMs = 5000;
+            const loadCompleteAtMs = 4500;
             const tickMs = 200;
             const startTime = Date.now();
             let buttonsRevealed = false;
@@ -1975,7 +2013,7 @@
                     percentLabel.innerText = '100%';
                 }
 
-                if (remainingSec <= 9 && !buttonsRevealed) {
+                if (pct >= 100 && !buttonsRevealed) {
                     buttonsRevealed = true;
                     closeBtn.classList.add('visible');
                     ctaBtn.classList.add('visible');
@@ -1988,16 +2026,9 @@
         }
 
         function openAdTargetUrl(e) {
-            e.preventDefault();
+            if (e) e.preventDefault();
             if (!activeAdSession || !activeAdSession.currentAdUrl) return;
-            const url = activeAdSession.currentAdUrl;
-            if (url.includes('t.me/') && tg.openTelegramLink) {
-                tg.openTelegramLink(url);
-            } else if (tg.openLink) {
-                tg.openLink(url);
-            } else {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
+            openInsideTelegram(activeAdSession.currentAdUrl);
         }
 
         function dismissCurrentAd() {
@@ -2038,7 +2069,7 @@
                 saveState();
                 if (String(targetVidId) === String(currentVideoId)) updateUnlockUI();
                 renderAllGrids();
-            }, 800);
+            }, 700);
         }
 
         function unlockWithCredit(targetVidId = currentVideoId) {
@@ -2084,16 +2115,15 @@
         }
 
         function copyVideoShareLink(vidId) {
-            const baseUrl = window.location.origin + window.location.pathname;
-            const shareUrl = `${baseUrl}?v=${encodeURIComponent(vidId)}&ref=${encodeURIComponent(currentUser.id)}`;
+            const shareUrl = getVideoShareTelegramUrl(vidId);
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(shareUrl).then(() => {
-                    showToast('🔗 ভিডিও লিংক কপি হয়ে গেছে!');
+                    showToast('🔗 বট শেয়ার লিংক কপি হয়ে গেছে!');
                 }).catch(() => {
-                    fallbackCopyText(shareUrl, '🔗 ভিডিও লিংক কপি হয়ে গেছে!');
+                    fallbackCopyText(shareUrl, '🔗 বট শেয়ার লিংক কপি হয়ে গেছে!');
                 });
             } else {
-                fallbackCopyText(shareUrl, '🔗 ভিডিও লিংক কপি হয়ে গেছে!');
+                fallbackCopyText(shareUrl, '🔗 বট শেয়ার লিংক কপি হয়ে গেছে!');
             }
         }
 
@@ -2101,26 +2131,19 @@
             const link = getUserReferralUrl();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(link).then(() => {
-                    showToast('📋 রেফারেল ইউআরএল কপি হয়েছে!');
+                    showToast('📋 রেফারেল বট লিংক কপি হয়েছে!');
                 }).catch(() => {
-                    fallbackCopyText(link, '📋 রেফারেল ইউআরএল কপি হয়েছে!');
+                    fallbackCopyText(link, '📋 রেফারেল বট লিংক কপি হয়েছে!');
                 });
             } else {
-                fallbackCopyText(link, '📋 রেফারেল ইউআরএল কপি হয়েছে!');
+                fallbackCopyText(link, '📋 রেফারেল বট লিংক কপি হয়েছে!');
             }
         }
 
         function shareReferralLink() {
             const link = getUserReferralUrl();
-            const text = `🔥 ভাইরাল ভিডিও দেখুন এবং ফ্রি আনলক ক্রেডিট পান:\n${link}`;
-            const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('🔥 ভাইরাল ভিডিও দেখুন এবং ফ্রি আনলক ক্রেডিট পান!')}`;
-            if (tg.openTelegramLink) {
-                tg.openTelegramLink(tgShareUrl);
-            } else if (navigator.share) {
-                navigator.share({ title: 'Viral Video Hub', text, url: link }).catch(() => {});
-            } else {
-                copyReferralLink();
-            }
+            const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('🔥 সব ভাইরাল ভিডিও ফ্রি দেখুন এবং ফ্রি আনলক ক্রেডিট পান!')}`;
+            openInsideTelegram(tgShareUrl);
         }
 
         function fallbackCopyText(text, successMsg) {
@@ -2166,7 +2189,7 @@
                         <div class="feed-actions-row">
                             ${actionBtnHTML}
                             <button class="feed-credit-btn" onclick="unlockWithCredit('${video.id}')">🪙 Credit</button>
-                            <button class="feed-share-btn" title="শেয়ার / লিংক কপি" onclick="copyVideoShareLink('${video.id}')">🔗</button>
+                            <button class="feed-share-btn" title="বট লিংক কপি" onclick="copyVideoShareLink('${video.id}')">🔗</button>
                         </div>
                     </div>
                 </div>
