@@ -582,7 +582,6 @@
             margin-top: 2px;
         }
 
-        /* INTERSTITIAL AD MODAL */
         .interstitial-overlay {
             position: fixed;
             inset: 0;
@@ -1431,7 +1430,11 @@
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : {
+            ready: () => {},
+            expand: () => {},
+            initDataUnsafe: {}
+        };
         tg.ready();
         tg.expand();
 
@@ -1448,6 +1451,44 @@
         };
 
         const DEFAULT_BOT_USERNAME = "StreetSprintRunBot";
+        const GAME_PAGE_URL = "indexGame.html";
+
+        function getIncomingParamValue() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+            return (
+                tg.initDataUnsafe?.start_param ||
+                urlParams.get('tgWebAppStartParam') ||
+                hashParams.get('tgWebAppStartParam') ||
+                urlParams.get('start') ||
+                urlParams.get('v') ||
+                urlParams.get('id') ||
+                urlParams.get('mode') ||
+                ''
+            ).trim();
+        }
+
+        function extractVideoIdFromParam(rawParam) {
+            if (!rawParam) return null;
+            const clean = String(rawParam).trim();
+            if (/^game$/i.test(clean) || /^indexgame$/i.test(clean)) return null;
+
+            const vidMatch = clean.match(/vid_([a-zA-Z0-9_-]+)/i);
+            if (vidMatch) return vidMatch[1];
+
+            const numMatch = clean.match(/^([0-9]+)$/);
+            if (numMatch) return numMatch[1];
+
+            return null;
+        }
+
+        // গেম রাউটিং: যদি গেম প্যারামিটার বা গেম লিংক থেকে আসে তবে সরাসরি indexGame.html এ পাঠাবে
+        (function checkGameRoutingEarly() {
+            const incoming = getIncomingParamValue();
+            if (/^(game|indexgame)$/i.test(incoming)) {
+                window.location.replace(GAME_PAGE_URL);
+            }
+        })();
 
         const DEFAULT_ADS_LIST = [
             {
@@ -1601,7 +1642,11 @@
         }
 
         let videosData = loadVideosData();
-        let currentVideoId = videosData[0]?.id;
+        const requestedVidFromUrl = extractVideoIdFromParam(getIncomingParamValue());
+        let currentVideoId = (requestedVidFromUrl && videosData.some(v => String(v.id) === String(requestedVidFromUrl)))
+            ? requestedVidFromUrl
+            : videosData[0]?.id;
+
         let currentFilterCategory = 'all';
         let userCredits = parseInt(localStorage.getItem(STORAGE_KEYS.CREDITS) || '0');
         let videoProgress = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
@@ -1634,7 +1679,6 @@
 
         const currentUser = getCurrentTgUser();
 
-        // টেলিগ্রাম বট ডিপলিংক ফরম্যাটে রেফারেল URL
         function getUserReferralUrl() {
             const botUser = getActiveBotUsername();
             return `https://t.me/${botUser}?start=ref_${encodeURIComponent(currentUser.id)}`;
@@ -1647,7 +1691,7 @@
 
         function processIncomingReferral() {
             const urlParams = new URLSearchParams(window.location.search);
-            const rawStartParam = tg.initDataUnsafe?.start_param || urlParams.get('ref') || '';
+            const rawStartParam = getIncomingParamValue() || urlParams.get('ref') || '';
             const cleanRefMatch = String(rawStartParam).match(/ref_([a-zA-Z0-9_-]+)/) || String(rawStartParam).match(/^([0-9]{4,15})$/);
             const referrerId = cleanRefMatch ? cleanRefMatch[1] : '';
 
@@ -1677,6 +1721,18 @@
             showToast('🎉 নতুন রেফারেল সফল! ১টি ক্রেডিট যুক্ত হয়েছে।');
         }
 
+        function applyRequestedVideoIfPresent() {
+            const targetId = extractVideoIdFromParam(getIncomingParamValue());
+            if (!targetId) return false;
+            const matched = videosData.find(v => String(v.id) === String(targetId));
+            if (matched) {
+                currentVideoId = matched.id;
+                selectVideo(matched.id, false, false);
+                return true;
+            }
+            return false;
+        }
+
         function syncFirebaseRealtime() {
             try {
                 db.ref("viral_videos").on("value", (snapshot) => {
@@ -1684,9 +1740,14 @@
                     if (list.length > 0) {
                         videosData = list;
                         localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(videosData));
-                        if (!currentVideoId || !videosData.some(v => String(v.id) === String(currentVideoId))) {
+
+                        const targetId = extractVideoIdFromParam(getIncomingParamValue());
+                        if (targetId && videosData.some(v => String(v.id) === String(targetId))) {
+                            currentVideoId = targetId;
+                            selectVideo(currentVideoId, false, false);
+                        } else if (!currentVideoId || !videosData.some(v => String(v.id) === String(currentVideoId))) {
                             currentVideoId = videosData[0].id;
-                            selectVideo(currentVideoId, false);
+                            selectVideo(currentVideoId, false, false);
                         } else {
                             updateUnlockUI();
                             renderAllGrids();
@@ -1714,22 +1775,21 @@
         }
 
         window.addEventListener('load', () => {
+            if (/^(game|indexgame)$/i.test(getIncomingParamValue())) {
+                window.location.replace(GAME_PAGE_URL);
+                return;
+            }
+
             applyAdminSettings();
             initTelegramUser();
             processIncomingReferral();
             syncFirebaseRealtime();
 
-            const urlParams = new URLSearchParams(window.location.search);
-            const startParam = tg.initDataUnsafe?.start_param || urlParams.get('v') || urlParams.get('id');
-            if (startParam) {
-                const vidMatch = String(startParam).match(/vid_([0-9]+)/);
-                const normalizedId = vidMatch ? vidMatch[1] : String(startParam).replace(/^vid_/, '');
-                const matched = videosData.find(v => String(v.id) === normalizedId);
-                if (matched) currentVideoId = matched.id;
-            }
-
+            const hasSpecificVideo = applyRequestedVideoIfPresent();
             renderAllGrids();
-            if (currentVideoId) selectVideo(currentVideoId, false);
+            if (!hasSpecificVideo && currentVideoId) {
+                selectVideo(currentVideoId, false, false);
+            }
             updateProfileStats();
 
             setTimeout(() => {
@@ -1786,13 +1846,15 @@
             renderAllGrids();
         }
 
-        function selectVideo(vidId, shouldScroll = true) {
+        function selectVideo(vidId, shouldScroll = true, incrementView = true) {
             currentVideoId = vidId;
             const video = videosData.find(v => String(v.id) === String(vidId));
             if (!video) return;
 
-            video.views = (parseInt(video.views) || 0) + 1;
-            saveState();
+            if (incrementView) {
+                video.views = (parseInt(video.views) || 0) + 1;
+                saveState();
+            }
 
             document.getElementById('activeTitle').innerText = video.title;
             document.getElementById('activeThumb').src = video.thumbUrl || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80';
@@ -1865,7 +1927,6 @@
             }
         }
 
-        // সরাসরি টেলিগ্রামের ভেতর বট/চ্যানেল/মিনি অ্যাপ ওপেন করার ফাংশন
         function openInsideTelegram(url) {
             if (!url) return;
             const cleanUrl = url.trim();
