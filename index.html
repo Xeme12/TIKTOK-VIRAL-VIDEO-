@@ -1451,7 +1451,6 @@
         };
 
         const DEFAULT_BOT_USERNAME = "StreetSprintRunBot";
-        const GAME_PAGE_URL = "indexGame.html";
 
         function getIncomingParamValue() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1463,26 +1462,13 @@
                 urlParams.get('start') ||
                 urlParams.get('v') ||
                 urlParams.get('id') ||
-                urlParams.get('mode') ||
-                urlParams.get('ref') ||
                 ''
             ).trim();
-        }
-
-        function hasVideoOrRefAccess(rawParam) {
-            if (!rawParam) return false;
-            const clean = String(rawParam).trim();
-            if (/^game$/i.test(clean) || /^indexgame$/i.test(clean)) return false;
-            if (/vid_[a-zA-Z0-9_-]+/i.test(clean)) return true;
-            if (/ref_[a-zA-Z0-9_-]+/i.test(clean)) return true;
-            if (/^[0-9]+$/.test(clean)) return true;
-            return false;
         }
 
         function extractVideoIdFromParam(rawParam) {
             if (!rawParam) return null;
             const clean = String(rawParam).trim();
-            if (/^game$/i.test(clean) || /^indexgame$/i.test(clean)) return null;
 
             const vidMatch = clean.match(/vid_([a-zA-Z0-9_-]+)/i);
             if (vidMatch) return vidMatch[1];
@@ -1492,14 +1478,6 @@
 
             return null;
         }
-
-        // ডিফল্ট গেম রাউটিং: ভিডিও বা রেফারেল প্যারামিটার না থাকলে গেম পেজে পাঠাবে
-        (function checkGameRoutingEarly() {
-            const incoming = getIncomingParamValue();
-            if (!hasVideoOrRefAccess(incoming)) {
-                window.location.replace(GAME_PAGE_URL);
-            }
-        })();
 
         const DEFAULT_ADS_LIST = [
             {
@@ -1786,11 +1764,6 @@
         }
 
         window.addEventListener('load', () => {
-            if (!hasVideoOrRefAccess(getIncomingParamValue())) {
-                window.location.replace(GAME_PAGE_URL);
-                return;
-            }
-
             applyAdminSettings();
             initTelegramUser();
             processIncomingReferral();
