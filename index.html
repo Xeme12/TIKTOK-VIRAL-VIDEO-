@@ -1464,8 +1464,19 @@
                 urlParams.get('v') ||
                 urlParams.get('id') ||
                 urlParams.get('mode') ||
+                urlParams.get('ref') ||
                 ''
             ).trim();
+        }
+
+        function hasVideoOrRefAccess(rawParam) {
+            if (!rawParam) return false;
+            const clean = String(rawParam).trim();
+            if (/^game$/i.test(clean) || /^indexgame$/i.test(clean)) return false;
+            if (/vid_[a-zA-Z0-9_-]+/i.test(clean)) return true;
+            if (/ref_[a-zA-Z0-9_-]+/i.test(clean)) return true;
+            if (/^[0-9]+$/.test(clean)) return true;
+            return false;
         }
 
         function extractVideoIdFromParam(rawParam) {
@@ -1482,10 +1493,10 @@
             return null;
         }
 
-        // গেম রাউটিং: যদি গেম প্যারামিটার বা গেম লিংক থেকে আসে তবে সরাসরি indexGame.html এ পাঠাবে
+        // ডিফল্ট গেম রাউটিং: ভিডিও বা রেফারেল প্যারামিটার না থাকলে গেম পেজে পাঠাবে
         (function checkGameRoutingEarly() {
             const incoming = getIncomingParamValue();
-            if (/^(game|indexgame)$/i.test(incoming)) {
+            if (!hasVideoOrRefAccess(incoming)) {
                 window.location.replace(GAME_PAGE_URL);
             }
         })();
@@ -1775,7 +1786,7 @@
         }
 
         window.addEventListener('load', () => {
-            if (/^(game|indexgame)$/i.test(getIncomingParamValue())) {
+            if (!hasVideoOrRefAccess(getIncomingParamValue())) {
                 window.location.replace(GAME_PAGE_URL);
                 return;
             }
