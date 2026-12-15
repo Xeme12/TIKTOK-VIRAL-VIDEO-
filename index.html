@@ -1405,7 +1405,7 @@
         </div>
 
         <div class="referral-box">
-            <div class="referral-box-title">🔗 আপনার টেলিগ্রাম বট রেফারেল লিংক</div>
+            <div class="referral-box-title">🔗 আপনার টেলিগ্রাম মিনি অ্যাপ রেফারেল লিংক</div>
             <div class="ref-link-display" id="referralLinkText">লোড হচ্ছে...</div>
             <div class="ref-btn-group">
                 <button class="ref-copy-btn" onclick="copyReferralLink()">📋 কপি করুন</button>
@@ -1451,6 +1451,21 @@
         };
 
         const DEFAULT_BOT_USERNAME = "StreetSprintRunBot";
+        const DEFAULT_APP_SHORT_NAME = ""; // চাইলে BotFather-এ সেট করা Mini App short name এখানে দিন
+
+        function buildMiniAppUrl(startAppParam) {
+            const botUser = getActiveBotUsername();
+            const appName = getActiveAppShortName();
+            const cleanParam = encodeURIComponent(String(startAppParam || '').trim());
+            if (appName) {
+                return cleanParam
+                    ? `https://t.me/${botUser}/${appName}?startapp=${cleanParam}`
+                    : `https://t.me/${botUser}/${appName}`;
+            }
+            return cleanParam
+                ? `https://t.me/${botUser}?startapp=${cleanParam}`
+                : `https://t.me/${botUser}`;
+        }
 
         function getIncomingParamValue() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -1459,6 +1474,8 @@
                 tg.initDataUnsafe?.start_param ||
                 urlParams.get('tgWebAppStartParam') ||
                 hashParams.get('tgWebAppStartParam') ||
+                urlParams.get('startapp') ||
+                hashParams.get('startapp') ||
                 urlParams.get('start') ||
                 urlParams.get('v') ||
                 urlParams.get('id') ||
@@ -1486,7 +1503,7 @@
                 sponsor: "Official Telegram Bot",
                 buttonText: "Join Now",
                 bannerUrl: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80",
-                targetUrl: `https://t.me/${DEFAULT_BOT_USERNAME}`
+                targetUrl: `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=ad_1`
             },
             {
                 title: "VIP Exclusive Game — Play & Win",
@@ -1494,7 +1511,7 @@
                 sponsor: "Telegram Mini App",
                 buttonText: "Play Now",
                 bannerUrl: "https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=600&q=80",
-                targetUrl: `https://t.me/${DEFAULT_BOT_USERNAME}`
+                targetUrl: `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=ad_2`
             }
         ];
 
@@ -1507,7 +1524,7 @@
                 quality: "HD",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80",
-                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_1`,
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=vid_1`,
                 category: "daily",
                 date: Date.now()
             },
@@ -1519,7 +1536,7 @@
                 quality: "4K",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500&q=80",
-                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_2`,
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=vid_2`,
                 category: "daily",
                 date: Date.now() - 10000
             },
@@ -1531,7 +1548,7 @@
                 quality: "HOT",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&q=80",
-                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_3`,
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=vid_3`,
                 category: "trending",
                 date: Date.now() - 20000
             },
@@ -1543,7 +1560,7 @@
                 quality: "TOP",
                 ads: "2",
                 thumbUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=80",
-                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?start=vid_4`,
+                tgLink: `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=vid_4`,
                 category: "trending",
                 date: Date.now() - 30000
             }
@@ -1567,6 +1584,11 @@
         function getActiveBotUsername() {
             const settings = getSiteSettings();
             return (settings.botUsername || DEFAULT_BOT_USERNAME).replace(/^@/, '');
+        }
+
+        function getActiveAppShortName() {
+            const settings = getSiteSettings();
+            return (settings.appShortName || settings.miniAppName || DEFAULT_APP_SHORT_NAME || '').replace(/^\/+|\/+$/g, '');
         }
 
         function loadVideosData() {
@@ -1669,13 +1691,11 @@
         const currentUser = getCurrentTgUser();
 
         function getUserReferralUrl() {
-            const botUser = getActiveBotUsername();
-            return `https://t.me/${botUser}?start=ref_${encodeURIComponent(currentUser.id)}`;
+            return buildMiniAppUrl(`ref_${currentUser.id}`);
         }
 
         function getVideoShareTelegramUrl(vidId) {
-            const botUser = getActiveBotUsername();
-            return `https://t.me/${botUser}?start=vid_${encodeURIComponent(vidId)}_ref_${encodeURIComponent(currentUser.id)}`;
+            return buildMiniAppUrl(`vid_${vidId}_ref_${currentUser.id}`);
         }
 
         function processIncomingReferral() {
@@ -1938,9 +1958,9 @@
             const state = getProgress(targetVidId);
 
             if (state.unlocked) {
-                showToast('📥 বটে নিয়ে যাওয়া হচ্ছে...');
-                const botLink = video.tgLink || `https://t.me/${getActiveBotUsername()}?start=vid_${video.id}`;
-                openInsideTelegram(botLink);
+                showToast('📥 মিনি অ্যাপ লিংকে নিয়ে যাওয়া হচ্ছে...');
+                const appLink = video.tgLink || buildMiniAppUrl(`vid_${video.id}`);
+                openInsideTelegram(appLink);
                 return;
             }
 
@@ -2163,12 +2183,12 @@
             const shareUrl = getVideoShareTelegramUrl(vidId);
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(shareUrl).then(() => {
-                    showToast('🔗 বট শেয়ার লিংক কপি হয়ে গেছে!');
+                    showToast('🔗 মিনি অ্যাপ শেয়ার লিংক কপি হয়ে গেছে!');
                 }).catch(() => {
-                    fallbackCopyText(shareUrl, '🔗 বট শেয়ার লিংক কপি হয়ে গেছে!');
+                    fallbackCopyText(shareUrl, '🔗 মিনি অ্যাপ শেয়ার লিংক কপি হয়ে গেছে!');
                 });
             } else {
-                fallbackCopyText(shareUrl, '🔗 বট শেয়ার লিংক কপি হয়ে গেছে!');
+                fallbackCopyText(shareUrl, '🔗 মিনি অ্যাপ শেয়ার লিংক কপি হয়ে গেছে!');
             }
         }
 
@@ -2176,12 +2196,12 @@
             const link = getUserReferralUrl();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(link).then(() => {
-                    showToast('📋 রেফারেল বট লিংক কপি হয়েছে!');
+                    showToast('📋 রেফারেল মিনি অ্যাপ লিংক কপি হয়েছে!');
                 }).catch(() => {
-                    fallbackCopyText(link, '📋 রেফারেল বট লিংক কপি হয়েছে!');
+                    fallbackCopyText(link, '📋 রেফারেল মিনি অ্যাপ লিংক কপি হয়েছে!');
                 });
             } else {
-                fallbackCopyText(link, '📋 রেফারেল বট লিংক কপি হয়েছে!');
+                fallbackCopyText(link, '📋 রেফারেল মিনি অ্যাপ লিংক কপি হয়েছে!');
             }
         }
 
@@ -2234,7 +2254,7 @@
                         <div class="feed-actions-row">
                             ${actionBtnHTML}
                             <button class="feed-credit-btn" onclick="unlockWithCredit('${video.id}')">🪙 Credit</button>
-                            <button class="feed-share-btn" title="বট লিংক কপি" onclick="copyVideoShareLink('${video.id}')">🔗</button>
+                            <button class="feed-share-btn" title="মিনি অ্যাপ লিংক কপি" onclick="copyVideoShareLink('${video.id}')">🔗</button>
                         </div>
                     </div>
                 </div>
