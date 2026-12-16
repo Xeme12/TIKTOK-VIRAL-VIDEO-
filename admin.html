@@ -342,6 +342,11 @@
       filter: brightness(1.05);
     }
 
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-cancel-edit {
       width: 100%;
       background: #2a2a35;
@@ -480,7 +485,32 @@
       font-weight: 600;
       z-index: 40000;
       display: none;
+      max-width: 92%;
+      text-align: center;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .status-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .status-banner.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .status-banner.err {
+      display: block;
+      background: rgba(230, 57, 70, 0.16);
+      border: 1px solid rgba(230, 57, 70, 0.5);
+      color: #fca5a5;
     }
   </style>
 </head>
@@ -552,59 +582,62 @@
         <span id="form-header-title">🎬 নতুন ভিডিও পোস্ট ও মিনি অ্যাপ লিংক তৈরি</span>
       </div>
 
-      <input type="hidden" id="edit-video-id" value="" />
+      <form id="video-post-form" onsubmit="event.preventDefault(); saveVideo();">
+        <input type="hidden" id="edit-video-id" value="" />
 
-      <div class="form-group">
-        <label>ভিডিওর টাইটেল (শিরোনাম)</label>
-        <input type="text" id="vid-title" class="form-control" placeholder="যেমন: উফফ অস্থির ভিডিও 💦" />
-      </div>
-
-      <div class="row-2">
         <div class="form-group">
-          <label>ভিডিওর দৈর্ঘ্য (Duration)</label>
-          <input type="text" id="vid-duration" class="form-control" placeholder="যেমন: 02:15" />
+          <label>ভিডিওর টাইটেল (শিরোনাম)</label>
+          <input type="text" id="vid-title" class="form-control" placeholder="যেমন: উফফ অস্থির ভিডিও 💦" />
         </div>
-        <div class="form-group">
-          <label>প্রাথমিক ভিউ সংখ্যা</label>
-          <input type="number" id="vid-views" class="form-control" value="10" />
-        </div>
-      </div>
 
-      <div class="form-group">
-        <label>থাম্বনেইল ইমেজ লিংক অথবা গ্যালারি থেকে সিলেক্ট করুন</label>
-        <input type="text" id="thumb-url" class="form-control" placeholder="সরাসরি ইমেজ URL দিন..." style="margin-bottom: 8px;" />
-        <input type="file" id="thumb-file" class="form-control" accept="image/*" onchange="handleFileSelect(this, 'thumb-url')" />
-      </div>
-
-      <div class="form-group">
-        <label>ভিডিওর টেলিগ্রাম বট / মিনি অ্যাপ লিংক (Video URL)</label>
-        <input type="url" id="tg-link" class="form-control" placeholder="https://t.me/YourBot/AppName?startapp=vid_1" />
-        <span class="hint-text">* এটি ভিডিওর নিজস্ব লিংক (রেফারেল লিংক থেকে আলাদা)। আনলকের পর বা শেয়ার আইকনে চাপলে এই লিংক কাজ করবে।</span>
-      </div>
-
-      <div class="row-2">
-        <div class="form-group">
-          <label>আনলক অ্যাড ধাপ সংখ্যা</label>
-          <select id="ad-count" class="form-control">
-            <option value="1">১ ধাপ (২টি অ্যাড)</option>
-            <option value="2" selected>২ ধাপ (৪টি অ্যাড)</option>
-            <option value="3">৩ ধাপ (৬টি অ্যাড)</option>
-          </select>
+        <div class="row-2">
+          <div class="form-group">
+            <label>ভিডিওর দৈর্ঘ্য (Duration)</label>
+            <input type="text" id="vid-duration" class="form-control" placeholder="যেমন: 02:15" />
+          </div>
+          <div class="form-group">
+            <label>প্রাথমিক ভিউ সংখ্যা</label>
+            <input type="number" id="vid-views" class="form-control" value="10" />
+          </div>
         </div>
 
         <div class="form-group">
-          <label>ভিডিও কোয়ালিটি (ব্যাজ)</label>
-          <select id="vid-quality" class="form-control">
-            <option value="4K">4K Ultra HD</option>
-            <option value="1080p" selected>1080p Full HD</option>
-            <option value="HOT">HOT</option>
-            <option value="TOP">TOP</option>
-          </select>
+          <label>থাম্বনেইল ইমেজ লিংক অথবা গ্যালারি থেকে সিলেক্ট করুন</label>
+          <input type="text" id="thumb-url" class="form-control" placeholder="সরাসরি ইমেজ URL দিন..." style="margin-bottom: 8px;" />
+          <input type="file" id="thumb-file" class="form-control" accept="image/*" onchange="handleFileSelect(this, 'thumb-url')" />
         </div>
-      </div>
 
-      <button class="btn-primary" id="save-btn" onclick="saveVideo()">সেভ করুন এবং লাইভ করুন</button>
-      <button class="btn-cancel-edit" id="cancel-edit-btn" onclick="resetForm()">এডিট বাতিল করুন</button>
+        <div class="form-group">
+          <label>ভিডিওর টেলিগ্রাম বট / মিনি অ্যাপ লিংক (Video URL)</label>
+          <input type="text" id="tg-link" class="form-control" placeholder="https://t.me/YourBot/AppName?startapp=vid_1" />
+          <span class="hint-text">* এটি ভিডিওর নিজস্ব লিংক (রেফারেল লিংক থেকে আলাদা)। আনলকের পর বা শেয়ার আইকনে চাপলে এই লিংক কাজ করবে।</span>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>আনলক অ্যাড ধাপ সংখ্যা</label>
+            <select id="ad-count" class="form-control">
+              <option value="1">১ ধাপ (২টি অ্যাড)</option>
+              <option value="2" selected>২ ধাপ (৪টি অ্যাড)</option>
+              <option value="3">৩ ধাপ (৬টি অ্যাড)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>ভিডিও কোয়ালিটি (ব্যাজ)</label>
+            <select id="vid-quality" class="form-control">
+              <option value="4K">4K Ultra HD</option>
+              <option value="1080p" selected>1080p Full HD</option>
+              <option value="HOT">HOT</option>
+              <option value="TOP">TOP</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="save-btn">সেভ করুন এবং লাইভ করুন</button>
+        <button type="button" class="btn-cancel-edit" id="cancel-edit-btn" onclick="resetForm()">এডিট বাতিল করুন</button>
+        <div id="post-status-box" class="status-banner"></div>
+      </form>
     </div>
 
     <!-- TAB 2: MANAGE, EDIT & DELETE VIDEOS -->
@@ -656,7 +689,7 @@
 
       <div class="form-group">
         <label>টেলিগ্রাম বট / চ্যানেল / মিনি অ্যাপ লিংক (Target URL)</label>
-        <input type="url" id="ad-target-url" class="form-control" placeholder="https://t.me/YourBot?startapp=ad_1 বা https://t.me/YourChannel" />
+        <input type="text" id="ad-target-url" class="form-control" placeholder="https://t.me/YourBot?startapp=ad_1 বা https://t.me/YourChannel" />
         <span class="hint-text">* বাটনে ক্লিক করলে ব্রাউজারে না গিয়ে সরাসরি টেলিগ্রামের ভেতরেই এই বট বা চ্যানেল ওপেন হবে।</span>
       </div>
 
@@ -666,8 +699,8 @@
         <input type="file" id="ad-banner-file" class="form-control" accept="image/*" onchange="handleFileSelect(this, 'ad-banner-url')" />
       </div>
 
-      <button class="btn-primary" id="save-ad-btn" onclick="saveAdItem()">অ্যাড সেভ ও লাইভ করুন</button>
-      <button class="btn-cancel-edit" id="cancel-ad-edit-btn" onclick="resetAdForm()">এডিট বাতিল করুন</button>
+      <button type="button" class="btn-primary" id="save-ad-btn" onclick="saveAdItem()">অ্যাড সেভ ও লাইভ করুন</button>
+      <button type="button" class="btn-cancel-edit" id="cancel-ad-edit-btn" onclick="resetAdForm()">এডিট বাতিল করুন</button>
 
       <div class="divider"></div>
 
@@ -699,7 +732,7 @@
 
       <div class="form-group">
         <label>ওয়েবসাইট URL (Website URL — আলাদা)</label>
-        <input type="url" id="website-url-input" class="form-control" placeholder="https://example.com" />
+        <input type="text" id="website-url-input" class="form-control" placeholder="https://example.com" />
         <span class="hint-text">* এটি ওয়েবসাইটের নিজস্ব URL (ভিডিও লিংক ও রেফারেল লিংক থেকে আলাদা)।</span>
       </div>
 
@@ -714,7 +747,7 @@
         <input type="text" id="new-password-input" class="form-control" placeholder="নতুন পাসওয়ার্ড লিখুন (পরিবর্তন করতে চাইলে)..." />
       </div>
 
-      <button class="btn-primary" onclick="saveSettings()">সেটিংস আপডেট করুন</button>
+      <button type="button" class="btn-primary" onclick="saveSettings()">সেটিংস আপডেট করুন</button>
     </div>
   </div>
 
@@ -734,7 +767,14 @@
       clearTimeout(window._adminToastTimer);
       window._adminToastTimer = setTimeout(() => {
         el.style.display = "none";
-      }, 2600);
+      }, 2800);
+    }
+
+    function setPostStatus(type, text) {
+      const box = document.getElementById("post-status-box");
+      if (!box) return;
+      box.className = `status-banner ${type}`;
+      box.innerText = text;
     }
 
     const DEFAULT_ADMIN_VIDEOS = [
@@ -781,14 +821,30 @@
       }
     ];
 
-    let videos = JSON.parse(localStorage.getItem("viral_videos")) || DEFAULT_ADMIN_VIDEOS;
-    let adsList = JSON.parse(localStorage.getItem("viral_ads_config")) || DEFAULT_ADS;
-    let siteSettings = JSON.parse(localStorage.getItem("viral_site_settings")) || {
+    function safeParseJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let videos = normalizeList(safeParseJSON("viral_videos", DEFAULT_ADMIN_VIDEOS));
+    if (!videos.length) videos = [...DEFAULT_ADMIN_VIDEOS];
+
+    let adsList = normalizeList(safeParseJSON("viral_ads_config", DEFAULT_ADS));
+    if (!adsList.length) adsList = [...DEFAULT_ADS];
+
+    let siteSettings = {
       siteName: "সব ভাইরাল ভিডিও ফ্রি",
       botUsername: "StreetSprintRunBot",
       appShortName: "",
       websiteUrl: "",
-      logoUrl: NEW_LOGO_URL
+      logoUrl: NEW_LOGO_URL,
+      ...safeParseJSON("viral_site_settings", {})
     };
     let currentFilter = "all";
 
@@ -807,18 +863,22 @@
 
     function persistVideosEverywhere(list) {
       videos = list;
-      localStorage.setItem("viral_videos", JSON.stringify(videos));
-      return db.ref("viral_videos").set(videos).catch((err) => {
-        console.error("Firebase write error:", err);
-      });
+      try {
+        localStorage.setItem("viral_videos", JSON.stringify(videos));
+      } catch (e) {
+        console.warn("LocalStorage quota/error:", e);
+      }
+      return db.ref("viral_videos").set(videos);
     }
 
     function persistAdsEverywhere(list) {
       adsList = list;
-      localStorage.setItem("viral_ads_config", JSON.stringify(adsList));
-      return db.ref("viral_ads_config").set(adsList).catch((err) => {
-        console.error("Firebase ads write error:", err);
-      });
+      try {
+        localStorage.setItem("viral_ads_config", JSON.stringify(adsList));
+      } catch (e) {
+        console.warn("LocalStorage ads error:", e);
+      }
+      return db.ref("viral_ads_config").set(adsList);
     }
 
     function bindFirebaseAdminSync() {
@@ -826,7 +886,9 @@
         const remoteList = normalizeList(snapshot.val());
         if (remoteList.length > 0) {
           videos = remoteList;
-          localStorage.setItem("viral_videos", JSON.stringify(videos));
+          try {
+            localStorage.setItem("viral_videos", JSON.stringify(videos));
+          } catch (e) {}
           updateStats();
           renderVideos();
         }
@@ -836,7 +898,9 @@
         const remoteAds = normalizeList(snapshot.val());
         if (remoteAds.length > 0) {
           adsList = remoteAds;
-          localStorage.setItem("viral_ads_config", JSON.stringify(adsList));
+          try {
+            localStorage.setItem("viral_ads_config", JSON.stringify(adsList));
+          } catch (e) {}
           updateStats();
           renderAdsList();
         }
@@ -846,7 +910,9 @@
         const settings = snapshot.val();
         if (settings && typeof settings === "object") {
           siteSettings = { ...siteSettings, ...settings };
-          localStorage.setItem("viral_site_settings", JSON.stringify(siteSettings));
+          try {
+            localStorage.setItem("viral_site_settings", JSON.stringify(siteSettings));
+          } catch (e) {}
           populateSettingsInputs();
           applyLogoUI(siteSettings.logoUrl);
         }
@@ -916,6 +982,9 @@
     function handleFileSelect(input, targetInputId) {
       if (input.files && input.files[0]) {
         const file = input.files[0];
+        if (file.size > 900 * 1024) {
+          showAdminToast("⚠️ ছবিটি বড়—ডাইরেক্ট ইমেজ URL দিলে ভালো হবে");
+        }
         const reader = new FileReader();
         reader.onload = function(e) {
           document.getElementById(targetInputId).value = e.target.result;
@@ -927,19 +996,29 @@
 
     // --- VIDEO CRUD ---
     function saveVideo() {
-      const editId = document.getElementById("edit-video-id").value;
+      const saveBtn = document.getElementById("save-btn");
+      const editId = document.getElementById("edit-video-id").value.trim();
       const title = document.getElementById("vid-title").value.trim();
       const duration = document.getElementById("vid-duration").value.trim() || "02:00";
-      const views = parseInt(document.getElementById("vid-views").value) || 0;
-      const thumbUrl = document.getElementById("thumb-url").value.trim();
-      const tgLink = document.getElementById("tg-link").value.trim();
+      const views = parseInt(document.getElementById("vid-views").value, 10) || 0;
+      const thumbUrl = document.getElementById("thumb-url").value.trim() || "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80";
+      let tgLink = document.getElementById("tg-link").value.trim();
       const ads = document.getElementById("ad-count").value;
       const quality = document.getElementById("vid-quality").value;
 
       if (!title || !tgLink) {
-        alert("অনুগ্রহ করে ভিডিওর টাইটেল এবং টেলিগ্রাম বট/মিনি অ্যাপ লিংক দিন!");
+        setPostStatus("err", "❌ অনুগ্রহ করে ভিডিওর টাইটেল এবং টেলিগ্রাম বট/মিনি অ্যাপ লিংক দিন!");
+        showAdminToast("❌ টাইটেল ও লিংক প্রয়োজন");
         return;
       }
+
+      if (!/^https?:\/\//i.test(tgLink) && !tgLink.startsWith("tg://")) {
+        tgLink = "https://" + tgLink;
+      }
+
+      saveBtn.disabled = true;
+      const originalBtnText = saveBtn.innerText;
+      saveBtn.innerText = "পোস্ট সেভ হচ্ছে...";
 
       let updatedList = [...videos];
 
@@ -957,9 +1036,6 @@
             quality
           };
         }
-        persistVideosEverywhere(updatedList);
-        showAdminToast("✅ ভিডিও আপডেট হয়েছে");
-        alert("✅ ভিডিওর তথ্য সফলভাবে আপডেট হয়েছে!");
       } else {
         const newVid = {
           id: Date.now(),
@@ -974,14 +1050,27 @@
           date: Date.now()
         };
         updatedList.unshift(newVid);
-        persistVideosEverywhere(updatedList);
-        showAdminToast("✅ নতুন ভিডিও লাইভ হয়েছে");
-        alert("✅ নতুন ভিডিও যুক্ত হয়েছে!");
       }
 
-      updateStats();
-      renderVideos();
-      resetForm();
+      persistVideosEverywhere(updatedList)
+        .then(() => {
+          updateStats();
+          renderVideos();
+          resetForm();
+          setPostStatus("ok", editId ? "✅ ভিডিও সফলভাবে আপডেট হয়েছে!" : "✅ নতুন ভিডিও পোস্ট ও লাইভ হয়েছে!");
+          showAdminToast(editId ? "✅ ভিডিও আপডেট হয়েছে" : "✅ নতুন ভিডিও পোস্ট হয়েছে");
+        })
+        .catch((err) => {
+          console.error("Firebase post error:", err);
+          updateStats();
+          renderVideos();
+          setPostStatus("err", `⚠️ লোকালি সেভ হয়েছে, কিন্তু Firebase-এ লেখা যায়নি: ${err.message || "Permission/Network issue"}`);
+          showAdminToast("⚠️ Firebase রাইট এরর");
+        })
+        .finally(() => {
+          saveBtn.disabled = false;
+          saveBtn.innerText = originalBtnText;
+        });
     }
 
     function editVideo(id) {
@@ -1051,8 +1140,8 @@
               </div>
             </div>
             <div class="action-btns">
-              <button class="btn-edit" onclick="editVideo(${v.id})">এডিট</button>
-              <button class="btn-delete" onclick="deleteVideo(${v.id})">ডিলিট</button>
+              <button type="button" class="btn-edit" onclick="editVideo(${v.id})">এডিট</button>
+              <button type="button" class="btn-delete" onclick="deleteVideo(${v.id})">ডিলিট</button>
             </div>
           </div>
         `;
@@ -1062,26 +1151,38 @@
     function deleteVideo(id) {
       if (confirm("আপনি কি নিশ্চিতভাবে এই ভিডিওটি ডিলিট করতে চান?")) {
         const updatedList = videos.filter(v => String(v.id) !== String(id));
-        persistVideosEverywhere(updatedList);
-        updateStats();
-        renderVideos();
-        showAdminToast("🗑️ ভিডিও ডিলিট হয়েছে");
+        persistVideosEverywhere(updatedList)
+          .then(() => {
+            updateStats();
+            renderVideos();
+            showAdminToast("🗑️ ভিডিও ডিলিট হয়েছে");
+          })
+          .catch((err) => {
+            console.error(err);
+            updateStats();
+            renderVideos();
+            showAdminToast("⚠️ ডিলিট সিংক এরর");
+          });
       }
     }
 
     // --- TELEGRAM ADS CRUD ---
     function saveAdItem() {
-      const editIdx = parseInt(document.getElementById("edit-ad-index").value);
+      const editIdx = parseInt(document.getElementById("edit-ad-index").value, 10);
       const title = document.getElementById("ad-title").value.trim();
       const desc = document.getElementById("ad-desc").value.trim();
       const sponsor = document.getElementById("ad-sponsor").value.trim() || "Telegram Partner";
       const buttonText = document.getElementById("ad-btn-text").value;
-      const targetUrl = document.getElementById("ad-target-url").value.trim();
+      let targetUrl = document.getElementById("ad-target-url").value.trim();
       const bannerUrl = document.getElementById("ad-banner-url").value.trim() || "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80";
 
       if (!title || !targetUrl) {
-        alert("অনুগ্রহ করে অ্যাডের টাইটেল এবং টেলিগ্রাম বট/চ্যানেল লিংক দিন!");
+        showAdminToast("❌ অ্যাডের টাইটেল ও লিংক দিন");
         return;
+      }
+
+      if (!/^https?:\/\//i.test(targetUrl) && !targetUrl.startsWith("tg://")) {
+        targetUrl = "https://" + targetUrl;
       }
 
       const adPayload = {
@@ -1096,18 +1197,23 @@
       const updatedAds = [...adsList];
       if (editIdx >= 0 && editIdx < updatedAds.length) {
         updatedAds[editIdx] = adPayload;
-        showAdminToast("✅ অ্যাড আপডেট হয়েছে");
-        alert("✅ অ্যাড সফলভাবে আপডেট হয়েছে!");
       } else {
         updatedAds.unshift(adPayload);
-        showAdminToast("✅ নতুন অ্যাড যুক্ত হয়েছে");
-        alert("✅ নতুন টেলিগ্রাম অ্যাড যুক্ত হয়েছে!");
       }
 
-      persistAdsEverywhere(updatedAds);
-      updateStats();
-      renderAdsList();
-      resetAdForm();
+      persistAdsEverywhere(updatedAds)
+        .then(() => {
+          updateStats();
+          renderAdsList();
+          resetAdForm();
+          showAdminToast(editIdx >= 0 ? "✅ অ্যাড আপডেট হয়েছে" : "✅ নতুন অ্যাড যুক্ত হয়েছে");
+        })
+        .catch((err) => {
+          console.error(err);
+          updateStats();
+          renderAdsList();
+          showAdminToast("⚠️ অ্যাড Firebase সিংক এরর");
+        });
     }
 
     function editAdItem(index) {
@@ -1145,10 +1251,16 @@
     function deleteAdItem(index) {
       if (confirm("আপনি কি এই অ্যাডটি ডিলিট করতে চান?")) {
         const updatedAds = adsList.filter((_, idx) => idx !== index);
-        persistAdsEverywhere(updatedAds);
-        updateStats();
-        renderAdsList();
-        showAdminToast("🗑️ অ্যাড ডিলিট হয়েছে");
+        persistAdsEverywhere(updatedAds)
+          .then(() => {
+            updateStats();
+            renderAdsList();
+            showAdminToast("🗑️ অ্যাড ডিলিট হয়েছে");
+          })
+          .catch((err) => {
+            console.error(err);
+            showAdminToast("⚠️ ডিলিট এরর");
+          });
       }
     }
 
@@ -1172,8 +1284,8 @@
               </div>
             </div>
             <div class="action-btns">
-              <button class="btn-edit" onclick="editAdItem(${idx})">এডিট</button>
-              <button class="btn-delete" onclick="deleteAdItem(${idx})">ডিলিট</button>
+              <button type="button" class="btn-edit" onclick="editAdItem(${idx})">এডিট</button>
+              <button type="button" class="btn-delete" onclick="deleteAdItem(${idx})">ডিলিট</button>
             </div>
           </div>
         `;
@@ -1213,13 +1325,19 @@
       };
 
       siteSettings = newSettings;
-      localStorage.setItem("viral_site_settings", JSON.stringify(newSettings));
-      db.ref("viral_site_settings").set(newSettings).catch((err) => {
-        console.error("Settings sync error:", err);
-      });
+      try {
+        localStorage.setItem("viral_site_settings", JSON.stringify(newSettings));
+      } catch (e) {}
 
-      alert("✅ সেটিংস সেভ ও লাইভ হয়েছে!");
-      location.reload();
+      db.ref("viral_site_settings").set(newSettings)
+        .then(() => {
+          showAdminToast("✅ সেটিংস সেভ হয়েছে");
+          setTimeout(() => location.reload(), 600);
+        })
+        .catch((err) => {
+          console.error("Settings sync error:", err);
+          showAdminToast("⚠️ Firebase সেটিংস এরর");
+        });
     }
   </script>
 </body>
