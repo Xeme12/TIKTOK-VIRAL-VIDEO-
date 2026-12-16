@@ -1451,7 +1451,7 @@
         };
 
         const DEFAULT_BOT_USERNAME = "StreetSprintRunBot";
-        const DEFAULT_APP_SHORT_NAME = ""; // চাইলে BotFather-এ সেট করা Mini App short name এখানে দিন
+        const DEFAULT_APP_SHORT_NAME = "";
         const DEFAULT_WEBSITE_URL = "";
 
         function buildMiniAppUrl(startAppParam) {
@@ -1695,13 +1695,15 @@
 
         const currentUser = getCurrentTgUser();
 
-        // রেফারেল লিংক (শুধুমাত্র রেফারেল প্যারামিটারসহ)
         function getUserReferralUrl() {
             return buildMiniAppUrl(`ref_${currentUser.id}`);
         }
 
-        // ভিডিও লিংক (রেফারেল লিংক থেকে আলাদা, শুধুমাত্র ভিডিওর লিংক)
         function getVideoShareTelegramUrl(vidId) {
+            return buildMiniAppUrl(`vid_${vidId}`);
+        }
+
+        function getVideoDestinationUrl(vidId) {
             const video = videosData.find(v => String(v.id) === String(vidId));
             if (video && video.tgLink && String(video.tgLink).trim()) {
                 return String(video.tgLink).trim();
@@ -1970,7 +1972,7 @@
 
             if (state.unlocked) {
                 showToast('📥 মিনি অ্যাপ লিংকে নিয়ে যাওয়া হচ্ছে...');
-                const appLink = getVideoShareTelegramUrl(video.id);
+                const appLink = getVideoDestinationUrl(video.id);
                 openInsideTelegram(appLink);
                 return;
             }
@@ -2194,12 +2196,12 @@
             const shareUrl = getVideoShareTelegramUrl(vidId);
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(shareUrl).then(() => {
-                    showToast('🔗 ভিডিও লিংক কপি হয়েছে!');
+                    showToast('🔗 মিনি অ্যাপ ভিডিও লিংক কপি হয়েছে!');
                 }).catch(() => {
-                    fallbackCopyText(shareUrl, '🔗 ভিডিও লিংক কপি হয়েছে!');
+                    fallbackCopyText(shareUrl, '🔗 মিনি অ্যাপ ভিডিও লিংক কপি হয়েছে!');
                 });
             } else {
-                fallbackCopyText(shareUrl, '🔗 ভিডিও লিংক কপি হয়েছে!');
+                fallbackCopyText(shareUrl, '🔗 মিনি অ্যাপ ভিডিও লিংক কপি হয়েছে!');
             }
         }
 
